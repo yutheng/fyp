@@ -1,0 +1,17 @@
+# Python packages for the AI controller + dashboard containers.
+#
+# IMPORTANT — pin these to the SAME versions as on your VM, so the trained
+# models (models/*.pth, gnn.pth) load exactly as they do now. On the VM run:
+#     pip show torch torch_geometric | grep -E "Name|Version"
+# and replace the versions below if they differ.
+#
+# torch is installed separately in the Dockerfile (CPU-only build, much
+# smaller than the default CUDA build), so it is NOT listed here.
+torch_geometric==2.7.0
+requests
+numpy
+matplotlib
+# nsfnet.py starts with `from mininet.topo import Topo` (it defines the
+# Mininet topology AND the link-capacity table the parser reads). The
+# container never RUNS Mininet — this only lets that import succeed.
+mininet

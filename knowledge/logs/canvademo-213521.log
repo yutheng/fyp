@@ -1,0 +1,66 @@
+21:35:21  [Knowledge] Loaded 1000 episodes ✅
+21:35:21  [Agent] Models loaded ✅
+21:35:21  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+21:35:21  [Deploy] Connecting to ONOS...
+21:35:21  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+21:35:21  [Deploy] Connected ✅ Switches: 14 Edges: 42
+21:35:21  
+21:35:21  [Deploy] Verifying fallback pairs...
+21:35:21  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+21:35:21  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+21:35:21  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+21:35:21  [Deploy] Service table (server address + port → class):
+21:35:21    192.168.1.8/32     tcp:5002  → video    (patience 5)
+21:35:21    192.168.1.13/32    tcp:5002  → video    (patience 5)
+21:35:21    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+21:35:21  [Deploy] Cleared 0 stale RL rules at startup
+21:35:21  
+21:35:21  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+21:35:21  
+21:35:21  [Deploy] Repeat-warning filter: ON
+21:35:21  [Deploy] Log saved to ./knowledge/logs/canvademo-213521.log
+21:36:00  [Deploy] step 20 | active flows: 0 | congested edges: 0
+21:36:42  [Deploy] step 40 | active flows: 0 | congested edges: 0
+21:36:44  [Parser] ✅ Link UP: s3→s6
+21:36:44  [Parser] ✅ Link UP: s11→s10
+21:36:44  [Parser] ✅ Link UP: s4→s1
+21:36:44  [Parser] ✅ Link UP: s9→s4
+21:36:44  [Parser] ✅ Link UP: s8→s2
+21:36:44  [Parser] ✅ Link UP: s5→s6
+21:36:44  [Parser] ✅ Link UP: s4→s5
+21:36:44  [Parser] ✅ Link UP: s6→s14
+21:36:44  [Parser] ✅ Link UP: s7→s8
+21:36:44  [Parser] ✅ Link UP: s12→s11
+21:36:44  [Parser] ✅ Link UP: s11→s14
+21:36:44  [Parser] ✅ Link UP: s11→s12
+21:36:44  [Parser] ✅ Link UP: s9→s12
+21:36:44  [Parser] ✅ Link UP: s11→s8
+21:36:44  [Parser] ✅ Link UP: s7→s5
+21:36:44  [Parser] ✅ Link UP: s12→s9
+21:36:44  [Parser] ✅ Link UP: s3→s2
+21:36:44  [Parser] ✅ Link UP: s3→s1
+21:36:44  [Parser] ✅ Link UP: s6→s13
+21:36:44  [Parser] ✅ Link UP: s5→s4
+21:36:44  [Parser] ✅ Link UP: s9→s10
+21:36:44  [Parser] ✅ Link UP: s6→s3
+21:36:44  [Parser] ✅ Link UP: s12→s13
+21:36:47  [Parser] ✅ Link UP: s8→s7
+21:36:47  [Parser] ✅ Link UP: s14→s11
+21:36:47  [Parser] ✅ Link UP: s6→s5
+21:36:47  [Parser] ✅ Link UP: s1→s4
+21:36:47  [Parser] ✅ Link UP: s2→s1
+21:36:47  [Parser] ✅ Link UP: s10→s9
+21:36:47  [Parser] ✅ Link UP: s5→s7
+21:36:47  [Parser] ✅ Link UP: s8→s11
+21:36:47  [Parser] ✅ Link UP: s2→s8
+21:36:47  [Parser] ✅ Link UP: s13→s12
+21:36:47  [Parser] ✅ Link UP: s4→s9
+21:36:47  [Parser] ✅ Link UP: s10→s11
+21:36:47  [Parser] ✅ Link UP: s2→s3
+21:37:03  [Knowledge] Saved 1000 episodes ✅
+21:37:24  [Deploy] step 60 | active flows: 0 | congested edges: 0
+21:38:05  [Deploy] step 80 | active flows: 0 | congested edges: 0
+21:38:13  
+21:38:13  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+21:38:13  [Knowledge] Saved 1000 episodes ✅
+21:38:13  [Deploy] Stopped ✅

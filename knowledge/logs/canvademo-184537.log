@@ -1,0 +1,39 @@
+18:45:37  [Knowledge] Loaded 1000 episodes ✅
+18:45:37  [Agent] Models loaded ✅
+18:45:37  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+18:45:37  [Deploy] Connecting to ONOS...
+18:45:37  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+18:45:37  [Deploy] Connected ✅ Switches: 14 Edges: 42
+18:45:37  
+18:45:37  [Deploy] Verifying fallback pairs...
+18:45:37  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+18:45:37  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+18:45:37  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+18:45:37  [Deploy] Service table (server address + port → class):
+18:45:37    192.168.1.8/32     tcp:5002  → video    (patience 5)
+18:45:37    192.168.1.13/32    tcp:5002  → video    (patience 5)
+18:45:37    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+18:45:37  [Deploy] Cleared 0 stale RL rules at startup
+18:45:37  
+18:45:37  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+18:45:37  
+18:45:37  [Deploy] Repeat-warning filter: ON
+18:45:37  [Deploy] Log saved to ./knowledge/logs/canvademo-184537.log
+18:46:16  [Deploy] step 20 | active flows: 0 | congested edges: 0
+18:46:57  [Deploy] step 40 | active flows: 0 | congested edges: 0
+18:47:18  [Knowledge] Saved 1000 episodes ✅
+18:47:38  [Deploy] step 60 | active flows: 0 | congested edges: 0
+18:48:19  [Deploy] step 80 | active flows: 0 | congested edges: 0
+18:49:00  [Deploy] step 100 | active flows: 0 | congested edges: 0
+18:49:00  [Knowledge] Saved 1000 episodes ✅
+18:49:43  [Deploy] step 120 | active flows: 0 | congested edges: 0
+18:50:24  [Deploy] step 140 | active flows: 0 | congested edges: 0
+18:50:44  [Knowledge] Saved 1000 episodes ✅
+18:51:05  [Deploy] step 160 | active flows: 0 | congested edges: 0
+18:51:46  [Deploy] step 180 | active flows: 0 | congested edges: 0
+18:52:26  [Deploy] step 200 | active flows: 0 | congested edges: 0
+18:52:26  [Knowledge] Saved 1000 episodes ✅
+18:52:32  
+18:52:32  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+18:52:32  [Knowledge] Saved 1000 episodes ✅
+18:52:32  [Deploy] Stopped ✅

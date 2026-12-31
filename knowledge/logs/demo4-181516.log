@@ -1,0 +1,50 @@
+18:15:05  [Knowledge] Loaded 1000 episodes ✅
+18:15:05  [Agent] Models loaded ✅
+18:15:05  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+18:15:05  [Deploy] Connecting to ONOS...
+18:15:05  [Deploy] Waiting for ONOS... Expecting value: line 1 column 1 (char 0)
+18:15:11  [Deploy] Waiting for ONOS... max(): Expected reduction dim to be specified for input.numel() == 0. Specify the reduction dim with the 'dim' argument.
+18:15:16  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+18:15:16  [Deploy] Connected ✅ Switches: 14 Edges: 42
+18:15:16  
+18:15:16  [Deploy] Verifying fallback pairs...
+18:15:16  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+18:15:16  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+18:15:16  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+18:15:16  [Deploy] Service table (server address + port → class):
+18:15:16    192.168.1.8/32     tcp:5002  → video    (patience 5)
+18:15:16    192.168.1.13/32    tcp:5002  → video    (patience 5)
+18:15:16    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+18:15:16  [Deploy] Cleared 0 stale RL rules at startup
+18:15:16  
+18:15:16  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+18:15:16  
+18:15:16  [Deploy] Repeat-warning filter: ON
+18:15:16  [Deploy] Log saved to ./knowledge/logs/demo4-181516.log
+18:15:22  [Plan] h6→h8 [tcp 41924→5001] | s6→s5→s7→s8
+18:15:25  [Plan] h6→h8 [tcp 41924→5001] | s6→s5→s7→s8
+18:15:27  [Class] h6→h8 [tcp 41924→5001] → service h6→h8 [tcp :5001] = unknown
+18:15:37  [Plan] h6→h5 [udp 33288→5001] | s6→s5
+18:15:37    [Reroute ⚠️] (reactive) h6→h8 [tcp 41924→5001] | s6→s5→s7→s8 → s6→s14→s11→s8
+18:15:39  [Plan] h6→h5 [udp 33288→5001] | s6→s5
+18:15:40  [Plan] h6→h8 [tcp 41924→5001] | s6→s14→s11→s8
+18:15:42  [Plan] h6→h5 [udp 33288→5001] | s6→s5
+18:15:42  [Plan] h6→h8 [tcp 41924→5001] | s6→s14→s11→s8
+18:15:44  [Class] h6→h5 [udp 33288→5001] → service h6→h5 [udp :5001] = unknown
+18:15:44  [Plan] h6→h8 [tcp 41924→5001] | s6→s3→s2→s8
+18:15:46  [Plan] h6→h8 [tcp 41924→5001] | s6→s14→s11→s8
+18:15:56  [Deploy] step 20 | active flows: 2 | congested edges: 0
+18:16:09  [Plan] h6→h14 [udp 37704→5001] | s6→s14
+18:16:11  [Plan] h6→h14 [udp 37704→5001] | s6→s14
+18:16:13  [Class] h6→h14 [udp 37704→5001] → service h6→h14 [udp :5001] = unknown
+18:16:13  [Rhythm] h6→h8 [tcp :5001] (unknown): irregular (mean 2.6Mbps, variation 0.44)
+18:16:17    [Reroute 🩹] (degraded) h6→h8 [tcp 41924→5001] | s6→s14→s11→s8 → s6→s3→s2→s8
+18:16:33  [Rhythm] h6→h5 [udp :5001] (unknown): steady (mean 0.0Mbps, variation 0.00)
+18:16:38  [Deploy] step 40 | active flows: 2 | congested edges: 0
+18:16:56  [Rhythm] h6→h14 [udp :5001] (unknown): irregular (mean 5.2Mbps, variation 1.78)
+18:16:58  [Knowledge] Saved 1000 episodes ✅
+18:17:19  [Deploy] step 60 | active flows: 0 | congested edges: 0
+18:17:24  
+18:17:24  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+18:17:24  [Knowledge] Saved 1000 episodes ✅
+18:17:24  [Deploy] Stopped ✅

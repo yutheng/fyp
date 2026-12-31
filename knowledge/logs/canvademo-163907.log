@@ -1,0 +1,52 @@
+16:39:07  [Knowledge] Loaded 1000 episodes ✅
+16:39:07  [Agent] Models loaded ✅
+16:39:07  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+16:39:07  [Deploy] Connecting to ONOS...
+16:39:07  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+16:39:07  [Deploy] Connected ✅ Switches: 14 Edges: 42
+16:39:07  
+16:39:07  [Deploy] Verifying fallback pairs...
+16:39:07  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+16:39:07  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+16:39:07  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+16:39:07  [Deploy] Service table (server address + port → class):
+16:39:07    192.168.1.8/32     tcp:5002  → video    (patience 5)
+16:39:07    192.168.1.13/32    tcp:5002  → video    (patience 5)
+16:39:07    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+16:39:07  [Deploy] Cleared 0 stale RL rules at startup
+16:39:07  
+16:39:07  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+16:39:07  
+16:39:07  [Deploy] Repeat-warning filter: ON
+16:39:07  [Deploy] Log saved to ./knowledge/logs/canvademo-163907.log
+16:39:09  [Parser] ✅ Link UP: s2→s3
+16:39:09  [Parser] ✅ Link UP: s7→s5
+16:39:09  [Parser] ✅ Link UP: s1→s4
+16:39:09  [Parser] ✅ Link UP: s10→s11
+16:39:09  [Parser] ✅ Link UP: s4→s5
+16:39:09  [Parser] ✅ Link UP: s5→s7
+16:39:09  [Parser] ✅ Link UP: s12→s13
+16:39:09  [Parser] ✅ Link UP: s1→s3
+16:39:09  [Parser] ✅ Link UP: s6→s14
+16:39:09  [Parser] ✅ Link UP: s9→s4
+16:39:09  [Parser] ✅ Link UP: s8→s7
+16:39:09  [Parser] ✅ Link UP: s6→s3
+16:39:09  [Parser] ✅ Link UP: s12→s9
+16:39:09  [Parser] ✅ Link UP: s10→s13
+16:39:09  [Parser] ✅ Link UP: s6→s5
+16:39:09  [Parser] ✅ Link UP: s14→s11
+16:39:09  [Parser] ✅ Link UP: s2→s8
+16:39:09  [Parser] ✅ Link UP: s13→s6
+16:39:09  [Parser] ✅ Link UP: s12→s11
+16:39:09  [Parser] ✅ Link UP: s3→s6
+16:39:09  [Parser] ✅ Link UP: s8→s11
+16:39:09  [Parser] ✅ Link UP: s11→s14
+16:39:09  [Parser] ✅ Link UP: s10→s9
+16:39:09  [Parser] ✅ Link UP: s5→s6
+16:39:09  [Parser] ✅ Link UP: s5→s4
+16:39:09  [Parser] ✅ Link UP: s14→s6
+16:39:09  [Parser] ✅ Link UP: s2→s1
+16:39:34  
+16:39:34  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+16:39:34  [Knowledge] Saved 1000 episodes ✅
+16:39:34  [Deploy] Stopped ✅

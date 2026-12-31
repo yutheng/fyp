@@ -1,0 +1,41 @@
+17:54:21  [Knowledge] Loaded 1000 episodes ✅
+17:54:21  [Agent] Models loaded ✅
+17:54:21  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+17:54:21  [Deploy] Connecting to ONOS...
+17:54:21  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+17:54:21  [Deploy] Connected ✅ Switches: 14 Edges: 42
+17:54:21  
+17:54:21  [Deploy] Verifying fallback pairs...
+17:54:21  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+17:54:21  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+17:54:21  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+17:54:21  [Deploy] Service table (server address + port → class):
+17:54:21    192.168.1.8/32     tcp:5002  → video    (patience 5)
+17:54:21    192.168.1.13/32    tcp:5002  → video    (patience 5)
+17:54:21    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+17:54:21  [Deploy] Cleared 0 stale RL rules at startup
+17:54:21  
+17:54:21  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+17:54:21  
+17:54:21  [Deploy] Repeat-warning filter: ON
+17:54:21  [Deploy] Log saved to ./knowledge/logs/demo2-175421.log
+17:54:31  [Plan] h4→h2 [tcp 48072→5001] | s4→s1→s2
+17:54:33  [Plan] h4→h2 [tcp 48072→5001] | s4→s1→s2
+17:54:35  [Class] h4→h2 [tcp 48072→5001] → service h4→h2 [tcp :5001] = unknown
+17:54:48  [Parser] ⚠️  Link DOWN: s1→s2
+17:54:48  [Parser] ⚠️  Link DOWN: s2→s1
+17:54:48    [Reroute 💔] (fault) h4→h2 [tcp 48072→5001] | s4→s1→s2 → s4→s1→s3→s2
+17:54:50  [Plan] h4→h2 [tcp 48072→5001] | s4→s1→s3→s2
+17:55:00  [Deploy] step 20 | active flows: 1 | congested edges: 2
+17:55:25  [Rhythm] h4→h2 [tcp :5001] (unknown): steady (mean 4.5Mbps, variation 0.07)
+17:55:27  [Parser] ✅ Link UP: s1→s2
+17:55:27  [Parser] ✅ Link UP: s2→s1
+17:55:42  [Deploy] step 40 | active flows: 1 | congested edges: 0
+17:56:02  [Knowledge] Saved 1000 episodes ✅
+17:56:23  [Deploy] step 60 | active flows: 1 | congested edges: 0
+17:56:45  [Rhythm] h4→h2 [tcp :5001] (unknown): irregular (mean 4.0Mbps, variation 0.33)
+17:57:04  [Deploy] step 80 | active flows: 0 | congested edges: 0
+17:57:06  
+17:57:06  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+17:57:06  [Knowledge] Saved 1000 episodes ✅
+17:57:06  [Deploy] Stopped ✅

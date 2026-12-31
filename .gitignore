@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Exported Docker archives
+*.tar
+*.tar.gz
+
+# Local backups
+backup/

@@ -1,0 +1,43 @@
+17:58:00  [Knowledge] Loaded 1000 episodes ✅
+17:58:00  [Agent] Models loaded ✅
+17:58:00  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+17:58:00  [Deploy] Connecting to ONOS...
+17:58:00  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+17:58:00  [Deploy] Connected ✅ Switches: 14 Edges: 42
+17:58:00  
+17:58:00  [Deploy] Verifying fallback pairs...
+17:58:00  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+17:58:00  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+17:58:00  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+17:58:00  [Deploy] Service table (server address + port → class):
+17:58:00    192.168.1.8/32     tcp:5002  → video    (patience 5)
+17:58:00    192.168.1.13/32    tcp:5002  → video    (patience 5)
+17:58:00    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+17:58:00  [Deploy] Cleared 0 stale RL rules at startup
+17:58:00  
+17:58:00  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+17:58:00  
+17:58:00  [Deploy] Repeat-warning filter: ON
+17:58:00  [Deploy] Log saved to ./knowledge/logs/demo3-175800.log
+17:58:09  [Plan] h11→h9 [udp 58539→5001] | s11→s12→s9
+17:58:11  [Plan] h11→h9 [udp 58539→5001] | s11→s12→s9
+17:58:13  [Class] h11→h9 [udp 58539→5001] → service h11→h9 [udp :5001] = unknown
+17:58:19  [Plan] h11→h12 [udp 49607→5001] | s11→s12
+17:58:21  [Plan] h11→h12 [udp 49607→5001] | s11→s12
+17:58:23  [Class] h11→h12 [udp 49607→5001] → service h11→h12 [udp :5001] = unknown
+17:58:23    [Reroute ⚠️] (reactive) h11→h9 [udp 58539→5001] | s11→s12→s9 → s11→s10→s9
+17:58:25  [Plan] h11→h9 [udp 58539→5001] | s11→s10→s9
+17:58:27  [Plan] h11→h9 [udp 58539→5001] | s11→s10→s9
+17:58:29    [Quiet 🔕] s11→s12: already handled (flow moved off at step 12), steady at 0.62 — not repeating the warning
+17:58:40  [Deploy] step 20 | active flows: 2 | congested edges: 0
+17:59:02  [Rhythm] h11→h9 [udp :5001] (unknown): steady (mean 4.3Mbps, variation 0.05)
+17:59:08  [Rhythm] h11→h12 [udp :5001] (unknown): steady (mean 4.5Mbps, variation 0.04)
+17:59:21  [Deploy] step 40 | active flows: 2 | congested edges: 0
+17:59:27  [Rhythm] h11→h12 [udp :5001] (unknown): irregular (mean 4.0Mbps, variation 0.32)
+17:59:33  [Rhythm] h11→h9 [udp :5001] (unknown): irregular (mean 3.5Mbps, variation 0.47)
+17:59:41  [Knowledge] Saved 1000 episodes ✅
+18:00:02  [Deploy] step 60 | active flows: 0 | congested edges: 0
+18:00:08  
+18:00:08  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+18:00:08  [Knowledge] Saved 1000 episodes ✅
+18:00:08  [Deploy] Stopped ✅

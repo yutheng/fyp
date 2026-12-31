@@ -1,0 +1,26 @@
+17:05:11  [Knowledge] Loaded 1000 episodes ✅
+17:05:11  [Agent] Models loaded ✅
+17:05:11  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+17:05:11  [Deploy] Connecting to ONOS...
+17:05:11  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+17:05:11  [Deploy] Connected ✅ Switches: 14 Edges: 42
+17:05:11  
+17:05:11  [Deploy] Verifying fallback pairs...
+17:05:11  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+17:05:11  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+17:05:11  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+17:05:11  [Deploy] Service table (server address + port → class):
+17:05:11    192.168.1.8/32     tcp:5002  → video    (patience 5)
+17:05:11    192.168.1.13/32    tcp:5002  → video    (patience 5)
+17:05:11    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+17:05:11  [Deploy] Cleared 0 stale RL rules at startup
+17:05:11  
+17:05:11  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+17:05:11  
+17:05:11  [Deploy] Repeat-warning filter: ON
+17:05:11  [Deploy] Log saved to ./knowledge/logs/canvademo-170511.log
+17:05:50  [Deploy] step 20 | active flows: 0 | congested edges: 0
+17:06:15  
+17:06:15  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+17:06:15  [Knowledge] Saved 1000 episodes ✅
+17:06:15  [Deploy] Stopped ✅

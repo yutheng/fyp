@@ -1,0 +1,36 @@
+17:50:43  [Knowledge] Loaded 1000 episodes ✅
+17:50:43  [Agent] Models loaded ✅
+17:50:43  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+17:50:43  [Deploy] Connecting to ONOS...
+17:50:43  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+17:50:43  [Deploy] Connected ✅ Switches: 14 Edges: 42
+17:50:43  
+17:50:43  [Deploy] Verifying fallback pairs...
+17:50:43  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+17:50:43  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+17:50:43  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+17:50:43  [Deploy] Service table (server address + port → class):
+17:50:43    192.168.1.8/32     tcp:5002  → video    (patience 5)
+17:50:43    192.168.1.13/32    tcp:5002  → video    (patience 5)
+17:50:43    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+17:50:43  [Deploy] Cleared 0 stale RL rules at startup
+17:50:43  
+17:50:43  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+17:50:43  
+17:50:43  [Deploy] Repeat-warning filter: ON
+17:50:43  [Deploy] Log saved to ./knowledge/logs/demo1_burst-175043.log
+17:51:00  [Plan] h2→h8 [tcp 39550→5002] | s2→s8
+17:51:02  [Plan] h2→h8 [tcp 39550→5002] | s2→s8
+17:51:04  [Class] h2→h8 [tcp 39550→5002] → service h2→h8 [tcp :5002] = video
+17:51:22  [Deploy] step 20 | active flows: 1 | congested edges: 0
+17:51:38  [Rhythm] h2→h8 [tcp :5002] (video): irregular (mean 4.9Mbps, variation 0.76)
+17:51:47    [Hold ⏸] h2→h8 [tcp 39550→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+17:51:53  [Rhythm 🎵] h2→h8 [tcp :5002] (video): PERIODIC — repeats every ~24s, match 0.80, mean 4.9Mbps
+17:52:03  [Deploy] step 40 | active flows: 1 | congested edges: 0
+17:52:24  [Knowledge] Saved 1000 episodes ✅
+17:52:44  [Deploy] step 60 | active flows: 1 | congested edges: 0
+17:53:25  [Deploy] step 80 | active flows: 0 | congested edges: 0
+17:53:28  
+17:53:28  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+17:53:28  [Knowledge] Saved 1000 episodes ✅
+17:53:28  [Deploy] Stopped ✅

@@ -1,0 +1,15 @@
+# secrets (passed at run time via env_file, never baked into image)
+.env
+.env.*
+# kept OUT of the image — mounted from the VM at run time instead
+models/
+knowledge/
+results/
+# not needed in the image
+__pycache__/
+*.pyc
+*.log
+*.png
+*.csv
+demo4_versions/
+.git/

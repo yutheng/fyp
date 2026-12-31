@@ -1,0 +1,91 @@
+# docker-compose.yml — runs the self-healing controller as containers.
+#
+#   docker compose build                 # once (or after code changes)
+#                                        # (builds the image via 'controller')
+#   docker compose up -d dashboard       # web dashboard on :8050
+#   RUN_LABEL=demo1 docker compose up controller     # the AI controller
+#
+# network_mode: host — the containers share the VM's network, so the code
+# reaches ONOS at localhost:8181 exactly as before (no code changes) and
+# the dashboard is at http://localhost:8050.
+#
+# Volumes — the VM's folders are plugged into the containers, so the
+# trained model, knowledge (reliability memory, decision log, live state,
+# incident recordings, logs) and results stay on the VM and survive
+# container restarts / rebuilds.
+
+x-app: &app
+  image: ${CONTROLLER_IMAGE:-ghcr.io/yutheng/fyp-controller:latest}
+  network_mode: host
+  env_file:
+    - .env
+  # run as your VM user (usually 1000:1000; check with `id`), so files the
+  # containers write into knowledge/ and results/ are owned by you, not root
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  volumes:
+    - ./models:/app/models
+    - ./knowledge:/app/knowledge
+    - ./results:/app/results
+    - ./nsfnet.py:/app/nsfnet.py:ro
+    # the dashboard page, live from ~/fyp: page changes need only a browser
+    # refresh, no rebuild
+    - ./dashboard.html:/app/dashboard.html:ro
+    # files changed after the image was built, used live from ~/fyp
+    # (no rebuild needed for changes to these)
+    - ./onos_config.py:/app/onos_config.py:ro
+    - ./dashboard.py:/app/dashboard.py:ro
+    - ./show_evidence.py:/app/show_evidence.py:ro
+    - ./knowledge.py:/app/knowledge.py:ro
+    # same clock/time zone as the VM (containers default to UTC), so run
+    # names, log times and the dashboard show your local time
+    - /etc/localtime:/etc/localtime:ro
+
+services:
+  controller:
+    <<: *app
+    build: .            # only this service builds; the dashboard reuses it
+    container_name: fyp-controller
+    command: ["python3", "deploy.py"]
+    environment:
+      # the container runs as your VM user id, which has no NAME inside
+      # the image — torch asks for the user name at import time, so give
+      # it one, plus a writable home / cache folder
+      - USER=fyp
+      - HOME=/tmp
+      - TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor
+      - MPLCONFIGDIR=/tmp
+      - RUN_LABEL=${RUN_LABEL:-}
+      - BEHAVIOUR_ACT=${BEHAVIOUR_ACT:-1}
+      - QUIET_REPEATS=${QUIET_REPEATS:-1}
+    # Ctrl-C / "docker compose stop" sends SIGINT, so deploy.py runs its
+    # normal shutdown (saves reliability memory + incident recordings)
+    stop_signal: SIGINT
+    stop_grace_period: 15s
+    stdin_open: true
+    tty: true
+
+  dashboard:
+    <<: *app
+    container_name: fyp-dashboard
+    command: ["python3", "dashboard.py"]
+    environment:
+      # the container runs as your VM user id, which has no NAME inside
+      # the image — torch asks for the user name at import time, so give
+      # it one, plus a writable home / cache folder
+      - USER=fyp
+      - HOME=/tmp
+      - TORCHINDUCTOR_CACHE_DIR=/tmp/torchinductor
+      - MPLCONFIGDIR=/tmp
+      - DASH_PORT=${DASH_PORT:-8050}
+    restart: unless-stopped
+
+  # OPTIONAL — ONOS itself as a container (only if you don't already run
+  # ONOS on the VM).  Start with:  docker compose --profile onos up -d onos
+  onos:
+    image: onosproject/onos:2.7-latest
+    container_name: fyp-onos
+    profiles: ["onos"]
+    network_mode: host
+    environment:
+      - ONOS_APPS=drivers,openflow,hostprovider,lldpprovider,gui2
+    restart: unless-stopped

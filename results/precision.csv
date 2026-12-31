@@ -1,0 +1,5 @@
+run,decision_precision,decisions_right,decisions_total,reroute_needed,reroute_unnecessary,hold_correct,hold_wrong,recall,issues,issues_caught_early,issues_caught_alarm,issues_missed,early_warning_missed,raw_warnings_true,raw_false_alarms,raw_precision,reroutes_fault,reroutes_degraded,reroutes_reactive,reroutes_proactive,reroutes_justified,reroutes_judged,median_lead_s
+eval_full-214309,0.9166666666666666,55,60,7,5,6,0,1.0,46,7,39,0,26,7,12,0.3684210526315789,19,2,21,13,50,55,6.25
+eval_full2-131233,0.896551724137931,52,58,7,6,8,0,1.0,43,9,34,0,18,9,17,0.34615384615384615,17,8,12,14,45,51,6.2200000286102295
+eval_full3-141655,0.9074074074074074,49,54,6,5,7,0,1.0,44,9,35,0,19,9,12,0.42857142857142855,18,8,10,12,43,48,4.0899999141693115
+TOTAL,0.9069767441860465,156,172,20,16,21,0,1.0,133,25,108,0,63,25,41,0.3787878787878788,54,18,43,39,138,154,6.230000019073486

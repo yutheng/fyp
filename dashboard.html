@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proactive Self-Healing SDN</title>
+<style>
+:root{
+  --bg:#f4f5f7; --panel:#ffffff; --ink:#1c2230; --ink2:#5b6475; --line:#dfe3ea;
+  --top:#141a26; --top-ink:#e9edf4; --accent:#2f6fde;
+  --ok:#1f9d55; --bad:#d64545; --warn:#e08a1e;
+  --idle:#b6bfcc; --u0:#4fbf9f; --u1:#e3b23c; --u2:#e0761e; --u3:#d33c3c; --down:#7a1f1f;
+  --pro:#7b4fd6; --rea:#e0761e; --deg:#c23c8a; --fau:#b3261e; --hold:#2f6fde; --quiet:#6b7686;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+header{background:var(--top);color:var(--top-ink);padding:12px 20px;display:flex;
+  align-items:center;gap:20px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header h1 small{display:block;font-size:12px;font-weight:400;color:#9aa6ba}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{display:flex;align-items:center;gap:7px;background:#222a3a;border:1px solid #2e3850;
+  border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:default}
+.dot{width:9px;height:9px;border-radius:50%;background:#7b8597}
+.dot.ok{background:#3ccf7a;box-shadow:0 0 0 3px rgba(60,207,122,.18)}
+.dot.bad{background:#f05a5a;box-shadow:0 0 0 3px rgba(240,90,90,.18)}
+.dot.warn{background:#f0a83c}
+nav{background:var(--panel);border-bottom:1px solid var(--line);padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 16px;font:inherit;font-weight:600;color:var(--ink2);
+  border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav .badge{background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px}
+main{padding:18px 20px;max-width:1500px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2)}
+.grid-topo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media (max-width:1100px){.grid-topo{grid-template-columns:1fr}}
+#map{width:100%;height:auto;display:block;background:#fbfcfd;border-radius:8px}
+.banner{min-height:38px;margin-bottom:10px;padding:8px 12px;border-radius:8px;background:#eef3fc;
+  color:#1d3f7a;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.banner.idle{background:#f1f2f4;color:var(--ink2)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:12.5px;align-items:center}
+.sw{width:30px;height:6px;border-radius:3px}
+.flows{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.flow{border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;font-size:12.5px}
+.flow:hover,.flow.sel{border-color:var(--accent);background:#f3f7ff}
+.flow b{font-weight:600}.flow .p{color:var(--ink2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.muted{color:var(--ink2)}
+#tip{position:fixed;pointer-events:none;background:#141a26;color:#e9edf4;padding:8px 10px;border-radius:8px;
+  font-size:12px;display:none;z-index:10;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.count{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.count .n{font-size:24px;font-weight:700}.count .l{font-size:12px;color:var(--ink2)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;
+  font:inherit;font-size:12.5px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink2);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid #eef0f4;vertical-align:top}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:650;color:#fff;white-space:nowrap}
+.t-proactive{background:var(--pro)}.t-reactive{background:var(--rea)}.t-degraded{background:var(--deg)}
+.t-fault{background:var(--fau)}.t-hold{background:var(--hold)}.t-quiet{background:var(--quiet)}
+.t-plan{background:#8a94a6}.t-link_down{background:var(--down)}.t-link_up{background:var(--ok)}
+.t-decision{background:#3b4a63}.t-confirm{background:#5a6b85}
+.feed{max-height:calc(100vh - 330px);overflow:auto}
+tr.new td{animation:flash 2.5s ease-out}
+@keyframes flash{from{background:#fff6d6}to{background:transparent}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:32px;font-weight:750;letter-spacing:-.5px}
+.kpi .s{color:var(--ink2);font-size:12.5px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.evctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.evctl select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.evrun{margin-top:16px}
+.evrun>h4{margin:0 0 8px;font-size:14px;display:flex;gap:10px;align-items:center}
+.evitem{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fbfcfd}
+.evitem .sum{margin:6px 0 10px;font-weight:600}
+.evstep{display:grid;grid-template-columns:150px 1fr;gap:10px;margin:8px 0;align-items:start}
+.evstep>.lbl{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px;padding-top:3px}
+.evstep>.lbl small{display:block;font-weight:400;text-transform:none;letter-spacing:0}
+.evstep>div{min-width:0}
+.evlog{border:1px solid var(--line);border-radius:8px;overflow:auto;background:#fff}
+.evlog table{border-collapse:collapse;width:100%}
+.evlog td,.evlog th{padding:3px 10px;white-space:nowrap;text-align:left;border:0;font-size:12px}
+.evlog td:first-child,.evlog th:first-child{font-family:ui-monospace,Menlo,Consolas,monospace}
+.evlog th{color:#8a94a6;font-weight:400;border-bottom:1px solid var(--line)}
+.evlog td.m{color:var(--ink2);width:100%}
+.evlog tr.hot td{background:#fdecec}
+.evlog tr.key td{font-weight:700}
+.verdict{display:inline-block;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;color:#fff}
+.verdict.ok{background:var(--ok)}.verdict.bad{background:var(--bad)}.verdict.skip{background:#8a94a6}
+@media (max-width:700px){.evstep{grid-template-columns:1fr}}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;width:220px}
+pre{background:#10151f;color:#d7deea;border-radius:8px;padding:12px;font-size:12px;overflow:auto;max-height:420px}
+details summary{cursor:pointer;color:var(--ink2);margin:12px 0 6px}
+.conn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.conn .wide{grid-column:1 / -1}
+@media (max-width:780px){.conn{grid-template-columns:1fr}}
+.kv{font-size:13px}.kv div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #eceef2}
+.kv div span:first-child{color:var(--ink2)}
+.empty{padding:30px;text-align:center;color:var(--ink2)}
+.tl{position:relative;margin-left:18px;padding-left:28px;border-left:2px solid var(--line)}
+.ev{position:relative;margin:0 0 14px}
+.ev .ic{position:absolute;left:-46px;top:2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:16px;background:#fff;border:2px solid var(--line)}
+.ev .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ev .when{font-size:12px;color:var(--ink2);margin-bottom:2px}
+.ev .head{font-weight:650;font-size:14.5px}
+.ev .det{color:#3b4558;font-size:13.5px;margin-top:3px}
+.ev .paths{margin-top:7px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
+.ev .pth{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f3f7;border-radius:6px;padding:3px 8px}
+.ev .pth.old{text-decoration:line-through;color:#8a94a6}
+.ev.minor .box{padding:6px 12px;background:transparent;border-style:dashed}
+.ev.minor .head{font-weight:500;font-size:13px;color:var(--ink2)}
+.ev.proactive .ic{border-color:var(--pro)}.ev.reactive .ic{border-color:var(--rea)}.ev.degraded .ic{border-color:var(--deg)}
+.ev.fault .ic,.ev.link_down .ic{border-color:var(--fau)}.ev.hold .ic{border-color:var(--hold)}.ev.link_up .ic{border-color:var(--ok)}
+.ev.new .box{animation:flash 2.5s ease-out}
+.runhead{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.modal{position:fixed;inset:0;background:rgba(15,20,30,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;
+  padding:30px 16px;overflow:auto}
+.mbox{width:min(1100px,100%)}
+.xbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 10px;font-size:16px;cursor:pointer}
+.rbtn{margin-top:8px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:7px;padding:4px 11px;
+  font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.rbtn:hover{background:#eef3fc}
+#incLog{max-height:260px}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ctrl button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.ctrl input[type=range]{flex:1;min-width:160px}
+.phase{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f6;color:#3b4558}
+.phase.at{background:#fde8e8;color:#9b1c1c}.phase.after{background:#e6f6ec;color:#17663a}
+</style>
+</head>
+<body>
+<header>
+  <h1>Proactive Self-Healing SDN</h1>
+  <div class="chips">
+    <div class="chip" id="c-onos"><span class="dot"></span><span>ONOS</span></div>
+    <div class="chip" id="c-mininet"><span class="dot"></span><span>Mininet</span></div>
+    <div class="chip" id="c-deploy"><span class="dot"></span><span>Controller</span></div>
+    <div class="chip" id="c-run"><span>run —</span></div>
+  </div>
+</header>
+<nav>
+  <button data-tab="topo" class="on">Topology</button>
+  <button data-tab="time">Timeline<span class="badge" id="warnBadge" style="display:none">0</span></button>
+  <button data-tab="warn">Raw log</button>
+  <button data-tab="eval">Evaluate</button>
+  <button data-tab="conn">Connection</button>
+</nav>
+
+<main>
+<!-- ================= TOPOLOGY ================= -->
+<section class="tab on" id="tab-topo">
+  <div class="grid-topo">
+    <div class="card">
+      <div class="banner idle" id="banner">Waiting for the controller…</div>
+      <div class="filters" id="mapMode" style="margin:-2px 0 10px">
+        <button data-m="both" class="on">Load + routes</button>
+        <button data-m="load">Load only</button>
+        <button data-m="routes">Routes only</button>
+      </div>
+      <svg id="map" viewBox="0 0 900 520" aria-label="Network map"></svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="card">
+        <h3>Active flows</h3>
+        <div class="flows" id="flows"><div class="muted">No flows yet.</div></div>
+      </div>
+      <div class="card">
+        <h3>Legend</h3>
+        <div class="legend">
+          <div class="sw" style="background:var(--idle)"></div><div>no traffic</div>
+          <div class="sw" style="background:var(--u0)"></div><div>&lt; 55%</div>
+          <div class="sw" style="background:var(--u1)"></div><div>55 – 70%</div>
+          <div class="sw" style="background:var(--u2)"></div><div>70 – 85%</div>
+          <div class="sw" style="background:var(--u3)"></div><div>≥ 85%</div>
+          <div class="sw" style="background:repeating-linear-gradient(90deg,var(--down) 0 6px,transparent 6px 10px)"></div><div>link down</div>
+          <div>🔮 ⏸️ ⚠️ 🩹 💔</div><div>proactive · hold · reactive · degraded · fault</div>
+          <svg width="30" height="34" viewBox="0 0 30 34"><line x1="1" y1="31" x2="29" y2="31" stroke="var(--u1)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="15" y1="21" x2="15" y2="29" stroke="var(--u1)" stroke-width="1.6" stroke-dasharray="2 2"/>
+            <polygon points="15,21 4.5,13.4 8.5,1 21.5,1 25.5,13.4" fill="#fff" stroke="var(--u1)" stroke-width="1.6" stroke-linejoin="round"/>
+            <text x="15" y="14" text-anchor="middle" font-size="9">🔮</text></svg><div>alarm</div>
+          <div style="grid-column:1/-1;border-top:1px solid var(--line);margin:4px 0 2px"></div>
+          <div class="sw" style="height:7px;background:var(--u0)"></div><div>load</div>
+          <svg width="30" height="10" viewBox="0 0 30 10"><line x1="1" y1="5" x2="24" y2="5" stroke="#2563eb" stroke-width="2.5"/><path d="M23,1.5 L29,5 L23,8.5 z" fill="#2563eb"/></svg><div>route</div>
+          <div><span style="background:#2563eb;color:#fff;border-radius:9px;padding:1px 7px;font-size:11px;font-weight:700">h4 → h13</span></div><div>route label</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="tab" id="tab-time">
+  <div class="card" style="margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <div><b>Event recorder</b> <span class="muted">— what happened, in order, and why the controller acted</span></div>
+    <label class="muted" style="margin-left:auto">Run
+      <select id="runSel" style="font:inherit;padding:4px 6px;border-radius:7px;border:1px solid var(--line)">
+        <option value="">Live (current run)</option></select></label>
+    <label class="muted"><input type="checkbox" id="showPlans"> show new flows</label>
+    <label class="muted"><input type="checkbox" id="newestFirst" checked> newest first</label>
+  </div>
+  <div class="runhead" id="runhead"></div>
+  <div class="tl" id="timeline"><div class="empty">No events yet — start deploy.py and a demo.</div></div>
+</section>
+
+<!-- ================= WARNINGS ================= -->
+<section class="tab" id="tab-warn">
+  <div class="counts" id="counts"></div>
+  <div class="filters" id="filters"></div>
+  <div class="card feed">
+    <table><thead><tr><th style="width:90px">Time</th><th style="width:60px">Step</th>
+      <th style="width:120px">Type</th><th>What happened</th></tr></thead>
+      <tbody id="feed"><tr><td colspan="4" class="empty">No events yet — start deploy.py.</td></tr></tbody></table>
+  </div>
+</section>
+
+<!-- ================= EVALUATE ================= -->
+<section class="tab" id="tab-eval">
+  <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <button class="btn" id="runEval">Run evaluation</button>
+    <label class="muted">Only runs starting with
+      <input type="text" id="only" style="min-width:300px" placeholder="e.g. demo1-125307,demo2-190942  (blank = all)"></label>
+    <span class="muted" id="evalInfo"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h3>Per run</h3>
+    <div id="evalTable" class="empty">No results yet — press “Run evaluation”.</div>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">
+      <b>Decision precision</b> = alarms that got the right action ÷ all alarms acted on
+      (proactive: reroute if the link really would have filled, hold if it was a burst;
+      fault / degraded / reactive: reroute off a link that really was down / lossy / busy).
+      <b>Recall</b> = real link issues caught ÷ all real link issues.
+      <b>Reroutes valid</b> = reroutes with a real reason.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Log evidence</h3>
+    <p class="muted" style="margin:0 0 6px;font-size:12.5px">How each decision was judged: the AI's own log line,
+      what ONOS measured on that link (<span class="mono">links.csv</span>), and the check the evaluation made.
+      Highlighted rows are the ones the verdict depends on.</p>
+    <div class="evctl">
+      <label class="muted">Runs
+        <input type="text" id="evRun" style="min-width:300px" placeholder="e.g. demo2-190942  (blank = the 5 presented runs, all = every run)"></label>
+      <button class="btn" id="evShow">Show evidence</button>
+      <span class="muted" id="evInfo"></span>
+    </div>
+    <div id="evBox"></div>
+  </div>
+</section>
+
+<!-- ================= CONNECTION ================= -->
+<section class="tab" id="tab-conn">
+  <div class="conn">
+    <div class="card"><h3>SDN controller (ONOS)</h3><div class="kv" id="k-onos"></div></div>
+    <div class="card"><h3>Mininet (data plane)</h3><div class="kv" id="k-mininet"></div></div>
+    <div class="card"><h3>AI controller (deploy.py)</h3><div class="kv" id="k-deploy"></div></div>
+    <div class="card wide"><h3>Topology & model</h3><div class="kv" id="k-model"></div></div>
+  </div>
+  <p class="muted" style="font-size:12.5px">The AI controller connects to ONOS through its REST API
+    (devices, links, port statistics, flow rules). The topology map and link capacities come from
+    nsfnet.py; discovering them from ONOS is future work.</p>
+</section>
+</main>
+<div id="tip"></div>
+
+<!-- ================= REPLAY (opened from a Timeline card) ================= -->
+<div id="replay" class="modal" style="display:none" role="dialog" aria-label="Incident replay">
+  <div class="card mbox">
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div id="incHead" style="flex:1"></div>
+      <button class="xbtn" id="incClose" title="close (Esc)">✕</button>
+    </div>
+    <svg id="incMap" viewBox="0 0 900 520" style="width:100%;height:auto;display:block;background:#fbfcfd;border-radius:8px;margin-top:10px"></svg>
+    <div class="ctrl">
+      <button id="incPrev" title="previous poll">◀</button>
+      <button id="incPlay">▶ Play</button>
+      <button id="incNext" title="next poll">▶|</button>
+      <input type="range" id="incSlider" min="0" max="0" value="0">
+      <span class="phase" id="incPhase">—</span>
+      <span class="muted" id="incWhen"></span>
+    </div>
+    <details id="incLogBox"><summary>Controller log for this incident (deploy.py)</summary><pre id="incLog">—</pre></details>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------- helpers
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = x => (x === '' || x == null || isNaN(+x)) ? 'n/a' : Math.round(+x * 100) + '%';
+const hhmmss = t => new Date(t * 1000).toLocaleTimeString([], {hour12:false});
+async function getJSON(u){ const r = await fetch(u, {cache:'no-store'}); if(!r.ok) throw new Error(r.status); return r.json(); }
+
+// NSFNET layout (switch number -> x,y). Unknown switches go on a circle.
+const POS = {1:[70,150],2:[120,330],3:[230,445],4:[230,130],5:[380,240],6:[420,445],7:[520,300],
+  8:[600,395],9:[410,80],10:[680,175],11:[705,330],12:[560,40],13:[860,110],14:[800,455]};
+function pos(n, total){
+  if (POS[n]) return POS[n];
+  const a = 2*Math.PI*n/Math.max(total,1);
+  return [450 + 220*Math.cos(a), 260 + 200*Math.sin(a)];
+}
+const SEV = {none:0, quiet:1, proactive:2, reactive:3, degraded:4, fault:5};
+const ICON = {proactive:'🔮', reactive:'⚠️', degraded:'🩹', fault:'💔', quiet:'🔕', hold:'⏸️',
+  plan:'➕', link_down:'⛔', link_up:'✅', decision:'➡', confirm:'⏳'};
+// flow colours avoid grey / mint / amber / orange / red: those mean LINK LOAD
+const FLOW_COLORS = ['#2563eb','#9333ea','#db2777','#4f46e5','#c026d3','#0369a1','#7c3aed','#be185d'];
+// Flows are shown per HOST PAIR + PATH: demo traffic often opens several
+// connections between the same two hosts (e.g. 4 iperf runs h9→h10), which
+// would otherwise be drawn as identical overlapping lines.
+const pairOf = label => String(label || '').split(' [')[0];
+function pairColor(pair){            // stable colour per host pair
+  let h = 0; for (const ch of pair) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return FLOW_COLORS[h % FLOW_COLORS.length];
+}
+function groupFlows(flows){
+  const g = {};
+  for (const f of flows || []) {
+    const pair = pairOf(f.label), key = pair + '|' + f.path.join('-');
+    (g[key] ??= {key, pair, path: f.path, labels: [], mbps: 0}).labels.push(f.label);
+    g[key].mbps += f.mbps || 0;
+  }
+  return Object.values(g).sort((a, b) => a.pair.localeCompare(b.pair, undefined, {numeric: true}));
+}
+function utilColor(u, down){
+  if (down) return 'var(--down)';
+  if (u >= .85) return 'var(--u3)'; if (u >= .70) return 'var(--u2)';
+  if (u >= .55) return 'var(--u1)'; if (u >= .05) return 'var(--u0)';
+  return 'var(--idle)';                   // no traffic
+}
+
+// ---------------------------------------------------------------- tabs
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + b.dataset.tab));
+  if (b.dataset.tab === 'time') { unseen = 0; renderBadge(); }
+  if (b.dataset.tab === 'eval' && !evalLoaded) loadEval(false);
+});
+
+// ---------------------------------------------------------------- topology
+let state = null, selFlow = null, lastReroute = null, mapMode = 'both';
+// Sticky incident icon (display only): once a cable was fault/degraded, it
+// keeps that icon while it stays busy (>= 55%), so the map doesn't flip
+// 🩹 → ⚠️ → 🩹 as the live label wobbles between samples. Cleared once the
+// cable has calmed down. The tooltip still shows the live labels.
+const sticky = {};
+const svg = $('#map'), tip = $('#tip');
+
+function drawMap(){
+  if (!state || !state.available) { svg.innerHTML = '<text x="450" y="260" text-anchor="middle" fill="#8a94a6">No data yet — start deploy.py</text>'; return; }
+  const old = lastReroute && Date.now()/1000 - lastReroute.t < 20 ? lastReroute.old : null;
+  // links where the controller is HOLDING a flow right now (a hold event
+  // is logged every poll while it waits, so "recent" = still holding)
+  const held = new Set();
+  for (const e of events)
+    if (e.kind === 'hold' && state.t - e.t < 6)
+      for (const l of e.links || []) held.add(Math.min(l.u, l.v) + '-' + Math.max(l.u, l.v));
+  renderMap(svg, state, sticky, {selFlow, oldPath: old, mode: mapMode, held});
+}
+// Draw one topology state into an <svg>. stickyObj: per-cable sticky
+// incident icon (see `sticky`). opt: {selFlow, oldPath, focusFlow}.
+function renderMap(svgEl, st, stickyObj, opt = {}){
+  const total = st.switches || 14;
+  const cables = {};
+  for (const l of st.links) {
+    const a = Math.min(l.u, l.v), b = Math.max(l.u, l.v), k = a + '-' + b;
+    (cables[k] ??= {a, b, dirs: []}).dirs.push(l);
+  }
+  let h = '', icons = '';
+  const placed = [];                      // alarm marker positions so far
+  const segs = Object.values(cables).map(c => ({key: c.a + '-' + c.b, p: pos(c.a, total), q: pos(c.b, total)}));
+  const segDist = (x, y, [ax, ay], [bx, by]) => {
+    const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy || 1)));
+    return Math.hypot(x - ax - t * vx, y - ay - t * vy);
+  };
+  const cw = {};                          // cable -> drawn width (for lanes)
+  // how many routes run beside each cable (to place alarm icons clear of them)
+  const routeCount = {};
+  if (opt.mode !== 'load')
+    for (const gr of groupFlows(st.flows))
+      for (let i = 0; i < gr.path.length - 1; i++) {
+        const a = Math.min(gr.path[i], gr.path[i+1]), b = Math.max(gr.path[i], gr.path[i+1]);
+        routeCount[a + '-' + b] = (routeCount[a + '-' + b] || 0) + 1;
+      }
+  for (const c of Object.values(cables)) {
+    const [x1,y1] = pos(c.a,total), [x2,y2] = pos(c.b,total);
+    const util = Math.max(...c.dirs.map(d => d.util));
+    const down = c.dirs.some(d => d.down);
+    let reason = c.dirs.map(d => d.reason).sort((p,q) => SEV[q]-SEV[p])[0] || 'none';
+    const key = c.a + '-' + c.b;
+    if (reason === 'fault' || reason === 'degraded') stickyObj[key] = reason;
+    else if (stickyObj[key] && (down || util >= 0.55)) {
+      if (SEV[stickyObj[key]] > SEV[reason]) reason = stickyObj[key];
+    } else delete stickyObj[key];
+    // early warning the controller chose to HOLD (wait, not reroute)
+    if (reason === 'proactive' && opt.held && opt.held.has(key)) reason = 'hold';
+    const cap = Math.max(...c.dirs.map(d => d.cap));
+    const routesOnly = opt.mode === 'routes';
+    const w = routesOnly ? 3 : 2 + cap / 4;
+    cw[key] = w;
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${routesOnly ? (down ? 'var(--down)' : '#cfd6e1') : utilColor(util, down)}"
+      stroke-width="${w}" stroke-linecap="round" ${down ? 'stroke-dasharray="10 8"' : ''}
+      data-cable="${key}" style="cursor:help"/>`;
+    const mx = (x1+x2)/2, my = (y1+y2)/2;
+    if (routesOnly) continue;
+    // load % in a small pill ON the link (routes run beside the link, so
+    // the centre line is free and the label is never crossed)
+    const showIcon = reason !== 'none' && reason !== 'quiet';
+    if (!down && util >= 0.05)
+      h += `<rect x="${mx - 18}" y="${my - 8.5}" width="36" height="17" rx="8.5" fill="#fff" stroke="${utilColor(util, false)}" stroke-width="1.5"/>
+        <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3445">${Math.round(util*100)}%</text>`;
+    if (showIcon) {
+      // ALARM MARKER: a pentagon (so it can't be mistaken for a round
+      // switch) set OFF the link, beyond any routes beside it, with one
+      // corner POINTING at the link. Preferred spot: middle of the link,
+      // upper side; if that is too close to a switch or another marker it
+      // slides along the link / flips side until it finds a free spot.
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+      let nx = -dy / L, ny = dx / L;
+      if (ny > 0.2 || (Math.abs(ny) <= 0.2 && nx < 0)) { nx = -nx; ny = -ny; }
+      const dist = w / 2 + 5 + Math.ceil((routeCount[key] || 0) / 2) * 7 + 20;
+      const free = (x, y) => {
+        for (let n = 1; n <= total; n++) { const [sx, sy] = pos(n, total); if (Math.hypot(x - sx, y - sy) < 36) return false; }
+        // keep clear of OTHER links, so it can't look like it belongs to them
+        if (segs.some(sg => sg.key !== key && segDist(x, y, sg.p, sg.q) < 36)) return false;
+        return placed.every(([px, py]) => Math.hypot(x - px, y - py) > 32);
+      };
+      let ix = mx + nx * dist, iy = my + ny * dist, side = 1, ax = mx, ay = my;
+      search: for (const t of [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8])
+        for (const sd of [1, -1]) {
+          const bx = x1 + dx * t, by = y1 + dy * t, cx = bx + nx * dist * sd, cy = by + ny * dist * sd;
+          if (free(cx, cy)) { ix = cx; iy = cy; side = sd; ax = bx; ay = by; break search; }
+        }
+      placed.push([ix, iy]);
+      // pentagon, apex towards the link
+      const ang = Math.atan2(-ny * side, -nx * side), R = 16;
+      const pts = [0, 1, 2, 3, 4].map(k => {
+        const a = ang + k * 2 * Math.PI / 5;
+        return `${(ix + R * Math.cos(a)).toFixed(1)},${(iy + R * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      // pointer: from the pentagon's tip to its own link
+      const tx = ix + R * Math.cos(ang), ty = iy + R * Math.sin(ang);
+      const lx = ax + nx * side * (w / 2), ly = ay + ny * side * (w / 2);
+      icons += `<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${utilColor(util, down)}" stroke-width="2" stroke-dasharray="2 2"/>
+        <polygon points="${pts}" fill="#fff" stroke="${utilColor(util, down)}" stroke-width="2" stroke-linejoin="round"/>
+        <text x="${ix}" y="${iy + 5}" text-anchor="middle" font-size="14">${ICON[reason]}</text>`;
+    }
+  }
+  if (opt.oldPath) h += pathLine(opt.oldPath, total, '#8a94a6', 3, '6 6', 0.9);
+  // ---- routes: thin arrows running BESIDE the link (never on top of it),
+  // so the link's own colour keeps showing its load. Several routes on one
+  // link stack outward on both sides. One arrow per host pair + path.
+  const groups = opt.mode === 'load' ? [] : groupFlows(st.flows);
+  const lanes = {};                       // cable -> groups using it
+  for (const gr of groups)
+    for (let i = 0; i < gr.path.length - 1; i++) {
+      const a = Math.min(gr.path[i], gr.path[i+1]), b = Math.max(gr.path[i], gr.path[i+1]);
+      (lanes[a + '-' + b] ??= []).push(gr.key);
+    }
+  const focusKey = opt.focusFlow ? (groups.find(g => g.labels.includes(opt.focusFlow)) || {}).key : null;
+  const labels = {};                      // source switch -> labels stacked there
+  for (const gr of groups) {
+    const sel = opt.selFlow === gr.key || focusKey === gr.key;
+    if (opt.selFlow && !sel) continue;
+    const offs = [];
+    for (let i = 0; i < gr.path.length - 1; i++) {
+      const a = Math.min(gr.path[i], gr.path[i+1]), b = Math.max(gr.path[i], gr.path[i+1]);
+      const on = lanes[a + '-' + b], lane = on.indexOf(gr.key);
+      const side = lane % 2 === 0 ? 1 : -1, tier = Math.floor(lane / 2);
+      offs.push(side * ((cw[a + '-' + b] || 7) / 2 + 5 + tier * 7));
+    }
+    const color = pairColor(gr.pair), fw = sel ? 3.5 : 2.5, fo = sel || !focusKey ? 1 : 0.35;
+    h += pathLine(gr.path, total, '#ffffff', fw + 2.5, '', fo, false, offs);   // white outline
+    h += pathLine(gr.path, total, color, fw, '', fo, true, offs);
+    (labels[gr.path[0]] ??= []).push({text: gr.pair.replace('→', ' → ') + (gr.labels.length > 1 ? ` ×${gr.labels.length}` : ''), color,
+                                     dim: focusKey && !sel});
+  }
+  for (const [sw, list] of Object.entries(labels)) {
+    const [x, y] = pos(+sw, total);
+    list.forEach((lb, j) => {
+      const w = lb.text.length * 7 + 14, lx = x - w / 2, ly = y - 44 - j * 22;
+      h += `<g opacity="${lb.dim ? 0.45 : 1}"><rect x="${lx}" y="${ly}" width="${w}" height="19" rx="9.5" fill="${lb.color}"/>
+        <text x="${x}" y="${ly + 13.5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${esc(lb.text)}</text></g>`;
+    });
+  }
+  h += icons;                             // alarm icons on top of routes
+  const busy = new Set((st.flows || []).flatMap(f => [f.path[0], f.path[f.path.length-1]]));
+  for (let n = 1; n <= total; n++) {
+    const [x,y] = pos(n,total);
+    h += `<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${busy.has(n) ? '#2f6fde' : '#3b4558'}" stroke-width="${busy.has(n) ? 3 : 2}"/>
+      <text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2230">s${n}</text>`;
+  }
+  const mid = svgEl.id || 'm';
+  svgEl.innerHTML = `<defs><marker id="arr-${mid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>` + h.replaceAll('url(#arr)', `url(#arr-${mid})`);
+  svgEl.querySelectorAll('line[data-cable]').forEach(el => {
+    el.onmousemove = ev => showTip(ev, cables[el.dataset.cable]);
+    el.onmouseleave = () => tip.style.display = 'none';
+  });
+}
+function pathLine(path, total, color, w, dash, op, arrows, offs){
+  if (!path || path.length < 2) return '';
+  let d = '';
+  for (let i = 0; i < path.length - 1; i++) {
+    const [x1,y1] = pos(path[i],total), [x2,y2] = pos(path[i+1],total);
+    const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy) || 1, s = 20/L;   // stop at node edge
+    // sideways shift (lane) — measured on the cable's fixed direction
+    // (low → high switch number) so both travel directions agree
+    const o = offs ? offs[i] || 0 : 0, sg = path[i] < path[i+1] ? 1 : -1;
+    const nx = -dy / L * o * sg, ny = dx / L * o * sg;
+    d += `<line x1="${x1+dx*s+nx}" y1="${y1+dy*s+ny}" x2="${x2-dx*s+nx}" y2="${y2-dy*s+ny}" stroke="${color}" stroke-width="${w}"
+      stroke-opacity="${op}" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''} ${arrows ? 'marker-end="url(#arr)"' : ''}/>`;
+  }
+  return d;
+}
+function showTip(ev, c){
+  const rows = c.dirs.map(d => `<div><b>s${d.u}→s${d.v}</b>: ${d.down ? 'DOWN' : Math.round(d.util*100) + '% (' + d.tp + ' / ' + d.cap + ' Mbps)'}
+    ${d.reason !== 'none' ? ' ' + ICON[d.reason] + ' ' + d.reason : ''}<br><span style="color:#9aa6ba">congestion score ${d.score}</span></div>`).join('');
+  tip.innerHTML = rows; tip.style.display = 'block';
+  tip.style.left = (ev.clientX + 14) + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+}
+function drawFlows(){
+  const box = $('#flows');
+  if (!state || !state.flows || !state.flows.length) { box.innerHTML = '<div class="muted">No flows yet.</div>'; return; }
+  box.innerHTML = groupFlows(state.flows).map(g => `<div class="flow ${selFlow === g.key ? 'sel' : ''}" data-l="${esc(g.key)}"
+      title="${esc(g.labels.join('\n'))}">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${pairColor(g.pair)};margin-right:6px"></span>
+    <b>${esc(g.pair)}</b>${g.labels.length > 1 ? ` <span class="muted">×${g.labels.length} connections</span>` : ''}
+    <span class="muted">${g.mbps ? g.mbps.toFixed(1) + ' Mbps' : ''}</span>
+    <div class="p">${g.path.map(n => 's' + n).join(' → ')}</div></div>`).join('');
+  box.querySelectorAll('.flow').forEach(el => el.onclick = () => {
+    selFlow = selFlow === el.dataset.l ? null : el.dataset.l; drawFlows(); drawMap();
+  });
+}
+function drawBanner(){
+  const b = $('#banner');
+  if (!state || !state.available) { b.className = 'banner idle'; b.textContent = 'Waiting for the controller — start deploy.py'; return; }
+  if (lastReroute && Date.now()/1000 - lastReroute.t < 20) {
+    b.className = 'banner';
+    b.innerHTML = `<span class="tag t-${lastReroute.trigger}">${ICON[lastReroute.trigger] || ''} ${lastReroute.trigger}</span>
+      Rerouted ${esc(lastReroute.text.replace(/^\(\w+\)\s*/, ''))} <span class="muted">(old path dashed)</span>`;
+  } else {
+    b.className = 'banner idle';
+    b.textContent = state.live ? `Monitoring · step ${state.step} · ${state.flows.length} active flow(s)`
+                               : `Controller not running — showing the last state (${Math.round(state.age_s)} s old)`;
+  }
+}
+
+$('#mapMode').querySelectorAll('button').forEach(b => b.onclick = () => {
+  mapMode = b.dataset.m;
+  $('#mapMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  drawMap();
+});
+
+// ---------------------------------------------------------------- warnings
+let lastSeq = 0, events = [], unseen = 0, filter = 'all', firstLoad = true;
+const FILTERS = [['all','All'],['reroute','Reroutes'],['hold','Holds'],['link','Link up/down'],['plan','New flows']];
+function evType(e){ return e.kind === 'reroute' ? e.trigger : e.kind; }
+function renderFilters(){
+  $('#filters').innerHTML = FILTERS.map(([k,l]) => `<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('');
+  $('#filters').querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.f; renderFilters(); renderFeed(false); });
+}
+function renderCounts(){
+  const c = k => events.filter(k).length;
+  const items = [
+    ['🔮 Proactive', c(e => e.kind==='reroute' && e.trigger==='proactive')],
+    ['⚠️ Reactive', c(e => e.kind==='reroute' && e.trigger==='reactive')],
+    ['🩹 Degraded', c(e => e.kind==='reroute' && e.trigger==='degraded')],
+    ['💔 Fault', c(e => e.kind==='reroute' && e.trigger==='fault')],
+    ['⏸️ Holds', c(e => e.kind==='hold')],
+    ['⛔ Link down', c(e => e.kind==='link_down')],
+  ];
+  $('#counts').innerHTML = items.map(([l,n]) => `<div class="count"><div class="n">${n}</div><div class="l">${l}${/Holds|Quieted|down/.test(l) ? '' : ' reroutes'}</div></div>`).join('');
+}
+function renderFeed(flashNew, newSeqs = new Set()){
+  const keep = events.filter(e => filter === 'all' || (filter === 'link' ? e.kind.startsWith('link') : e.kind === filter));
+  if (!keep.length) { $('#feed').innerHTML = '<tr><td colspan="4" class="empty">No events yet.</td></tr>'; return; }
+  $('#feed').innerHTML = keep.slice().reverse().slice(0, 400).map(e => {
+    const t = evType(e);
+    return `<tr class="${flashNew && newSeqs.has(e.seq) ? 'new' : ''}"><td class="mono">${hhmmss(e.t)}</td><td>${e.step}</td>
+      <td><span class="tag t-${t}">${ICON[t] || ''} ${t.replace('_',' ')}</span></td><td class="mono">${esc(e.text)}</td></tr>`;
+  }).join('');
+}
+function renderBadge(){ const b = $('#warnBadge'); b.style.display = unseen ? '' : 'none'; b.textContent = unseen; }
+
+async function pollEvents(){
+  try {
+    if (state && state.available && state.events_seq < lastSeq) { lastSeq = 0; events = []; renderTimeline(new Set()); } // deploy restarted
+    const r = await getJSON('/api/events?after=' + lastSeq);
+    if (r.events.length) {
+      lastSeq = r.events[r.events.length - 1].seq;
+      // 'quiet' (repeat-warning filter) is housekeeping, not a decision:
+      // kept in the raw log only, not shown on the dashboard
+      const got = r.events.filter(e => e.kind !== 'quiet');
+      const newSeqs = new Set(got.map(e => e.seq));
+      events.push(...got);
+      for (const e of got) if (e.kind === 'reroute') lastReroute = e;
+      const important = got.filter(e => e.kind !== 'plan').length;
+      if (!firstLoad && !$('#tab-time').classList.contains('on')) { unseen += important; renderBadge(); }
+      renderCounts(); renderFeed(!firstLoad, newSeqs); renderTimeline(!firstLoad ? newSeqs : new Set());
+      drawBanner(); drawMap();
+    }
+    firstLoad = false;
+    if (false) {
+    }
+  } catch (e) {}
+}
+
+
+// ---------------------------------------------------------------- timeline (event recorder)
+const L = l => `s${l.u}→s${l.v}`;
+const P = path => (path || []).map(n => 's' + n).join('→');
+const U = x => x == null ? '' : Math.round(x * 100) + '%';
+function firstLink(e){ return (e.links && e.links[0]) || null; }
+function flowName(e){ return esc((e.flow || '').replace(/\s*\[.*\]$/, '')); }
+function story(e){
+  const l = firstLink(e), ln = l ? L(l) : 'a link on its path', lu = l && l.util != null ? ` (${U(l.util)})` : '';
+  const more = e.links && e.links.length > 1 ? ` and ${e.links.length - 1} more link(s)` : '';
+  const paths = e.old ? `<div class="paths"><span class="pth old">${P(e.old)}</span>➜<span class="pth">${P(e.new)}</span></div>` : '';
+  switch (e.kind === 'reroute' ? e.trigger : e.kind) {
+    case 'proactive': return [`Predicted congestion on ${ln}${lu} — moved ${flowName(e)} early`,
+      `The link's load was rising fast${more}. The controller predicted it would fill up (≥ 85%) and moved the flow <b>before</b> it did.`, paths];
+    case 'reactive': return [`${ln} was full${lu} — moved ${flowName(e)}`,
+      `The link was already busy (85% or more, or above 70% with no sign of easing)${more}, so the flow was moved to a less loaded path.`, paths];
+    case 'degraded': return [`${ln} was losing packets — moved ${flowName(e)}`,
+      `The link was dropping packets and its load was unstable${more} (a degraded link), so the flow was moved to a healthy path.`, paths];
+    case 'fault': return [`${ln} went down — moved ${flowName(e)}`,
+      `ONOS reported the link as lost, so the flow was moved to a working path immediately.`, paths];
+    case 'hold': {
+      const why = (e.why || e.text.split(': ').slice(1).join(': ')).replace(/\s*\(\d+ of max \d+ polls\)\s*$/, '');
+      const n = (e.text.match(/\((\d+) of max (\d+) polls\)/) || []);
+      return [`${ln} rising${lu} — held ${flowName(e)} instead of rerouting`,
+        `${esc(why.charAt(0).toUpperCase() + why.slice(1))}.${n[1] ? ` Waiting ${n[1]} of max ${n[2]} polls.` : ''}`, ''];
+    }
+    case 'quiet': {
+      const q = e.link ? `s${e.link[0]}→s${e.link[1]}` : 'A link';
+      return [`${q} stays busy${e.util != null ? ` at ${U(e.util)}` : ''} — warning not repeated`,
+        `A flow was already moved off this link${e.since ? ` at step ${e.since}` : ''}. It is steady, not rising, so the controller doesn't raise the same warning again.`, ''];
+    }
+    case 'confirm': {
+      const c = e.link ? `s${e.link[0]}→s${e.link[1]}` : 'A link';
+      return [`${c} jumped suddenly${e.util != null ? ` to ${U(e.util)}` : ''} — waiting one measurement`,
+        `A sudden jump is first seen in an incomplete statistics sample, so the controller waits ~6 s for a complete one before deciding (congestion, or a link losing packets).`, ''];
+    }
+    case 'link_down': return [`Link s${e.link[0]}–s${e.link[1]} went DOWN`, `ONOS reported the link as lost.`, ''];
+    case 'link_up': return [`Link s${e.link[0]}–s${e.link[1]} is back UP`, `ONOS reports the link working again.`, ''];
+    case 'decision': return [`Hold ended — ${flowName(e)}`, esc(e.text.split(': ').slice(1).join(': ')), ''];
+    case 'plan': return [`New flow ${flowName(e)} — routed via ${P(e.path) || esc(e.text.split('| ')[1] || '')}`, '', ''];
+    default: return [esc(e.text), '', ''];
+  }
+}
+// Holds of the SAME flow are one ongoing "video service" episode: all its
+// bursts are merged into ONE card that updates. A new card starts only if
+// the episode ends — a hold that ran out of patience (decision / reroute
+// of that flow), or the flow going away.
+// cables ("a-b") a FAULT reroute moved traffic off, with its step: the
+// matching "Link DOWN" event is then shown inside the fault card, not as a
+// second card. A link that goes down with no flow on it keeps its own card.
+function faultCables(list){
+  const out = [];
+  const cab = (u, v) => Math.min(u, v) + '-' + Math.max(u, v);
+  for (const e of list) {
+    if (e.kind !== 'reroute' || e.trigger !== 'fault') continue;
+    const c = new Set((e.links || []).map(l => cab(l.u, l.v)));
+    const nw = new Set();
+    for (let i = 0; i + 1 < (e.new || []).length; i++) nw.add(cab(e.new[i], e.new[i+1]));
+    for (let i = 0; i + 1 < (e.old || []).length; i++) {
+      const k = cab(e.old[i], e.old[i+1]);
+      if (!nw.has(k)) c.add(k);
+    }
+    for (const k of c) out.push([k, e.step]);
+  }
+  return out;
+}
+function buildItems(){
+  const items = [], open = {};
+  const src = srcEvents(), fc = faultCables(src);
+  for (const e of src) {
+    if (e.kind === 'plan' && !$('#showPlans').checked) continue;
+    if (e.kind === 'link_down' && e.link) {
+      const k = Math.min(...e.link) + '-' + Math.max(...e.link);
+      if (fc.some(([c, st]) => c === k && Math.abs(st - e.step) <= 3)) continue;
+    }
+    if (e.kind === 'hold') {
+      const m = e.text.match(/\((\d+) of max (\d+) polls\)/) || [];
+      const n = +m[1] || 1, l = firstLink(e);
+      let g = open[e.flow];
+      if (!g) {
+        g = open[e.flow] = {kind: 'holdgroup', flow: e.flow, why: e.why || e.text.split(': ').slice(1).join(': '),
+          link: l ? L(l) : null, first: e, last: e, polls: 0, bursts: 0, peak: 0, longest: 0, max: +m[2] || null,
+          seqs: new Set(), ended: null};
+        items.push(g);
+      }
+      g.polls++; g.last = e; g.seqs.add(e.seq);
+      if (n === 1) g.bursts++;
+      g.longest = Math.max(g.longest, n);
+      if (l && l.util != null) g.peak = Math.max(g.peak, l.util);
+      continue;
+    }
+    if ((e.kind === 'reroute' || e.kind === 'decision') && open[e.flow]) {
+      open[e.flow].ended = e; delete open[e.flow];
+    }
+    items.push(e);
+  }
+  return items;
+}
+function holdCard(g, newSeqs){
+  const why = (g.why || '').replace(/\s*\(\d+ of max \d+ polls\)\s*$/, '').split(' — ')[0];
+  const span = g.first.step === g.last.step ? `step ${g.first.step}` : `steps ${g.first.step}–${g.last.step}`;
+  const outcome = g.ended
+    ? `At step ${g.ended.step} a warning lasted longer than the patience${g.max ? ` (${g.max} polls)` : ''}, so the flow was rerouted.`
+    : `Each burst ended by itself within the patience${g.max ? ` of ${g.max} polls` : ''} — no reroute needed.`;
+  return `<div class="ev hold ${[...g.seqs].some(x => newSeqs.has(x)) ? 'new' : ''}">
+    <div class="ic">${ICON.hold}</div>
+    <div class="box"><div class="when">${hhmmss(g.first.t)} – ${hhmmss(g.last.t)} · ${span}${g.ended ? '' : (state && state.live ? ' · ongoing' : '')}</div>
+      <div class="head">${flowName(g)} is a ${esc(why || 'known service')} — ${g.bursts} burst${g.bursts === 1 ? '' : 's'}${g.link ? ` on ${g.link}` : ''} held instead of rerouting</div>
+      <div class="det">Held ${g.polls} poll${g.polls === 1 ? '' : 's'} in total (longest wait ${g.longest}${g.max ? ` of max ${g.max}` : ''})${g.peak ? `, peak load ${U(g.peak)}` : ''}. ${outcome}</div></div></div>`;
+}
+function renderTimeline(newSeqs){
+  const box = $('#timeline');
+  const past = $('#runSel').value;
+  $('#runhead').textContent = past ? `Run ${past} · recorded incidents (reroutes and link failures)`
+    : state && state.run ? `Run ${state.run}` + (state.live ? ' · live' : ' · stopped') : '';
+  let list = buildItems();
+  if (!list.length) { box.innerHTML = '<div class="empty">No events yet — start deploy.py and a demo.</div>'; return; }
+  const when = x => x.kind === 'holdgroup' ? x.last.t : x.t;
+  list.sort((a, b) => when(a) - when(b));
+  if ($('#newestFirst').checked) list = list.reverse();
+  box.innerHTML = list.slice(0, 300).map(e => {
+    if (e.kind === 'holdgroup') return holdCard(e, newSeqs);
+    const t = e.kind === 'reroute' ? e.trigger : e.kind;
+    const [head, det, paths] = story(e);
+    return `<div class="ev ${t} ${t === 'plan' ? 'minor' : ''} ${newSeqs.has(e.seq) ? 'new' : ''}">
+      <div class="ic">${ICON[t] || '•'}</div>
+      <div class="box"><div class="when">${hhmmss(e.t)} · step ${e.step}</div>
+        <div class="head">${head}</div>${det ? `<div class="det">${det}</div>` : ''}${paths}${replayButton(e)}</div></div>`;
+  }).join('');
+  box.querySelectorAll('.rbtn').forEach(b => b.onclick = () => openIncident(b.dataset.rec));
+}
+$('#showPlans').onchange = () => renderTimeline(new Set());
+$('#newestFirst').onchange = () => renderTimeline(new Set());
+
+
+// ---------------------------------------------------------------- incident replays (from Timeline cards)
+// deploy.py records every reroute / link down (map before → at → after +
+// its own log lines) to knowledge/incidents/. Timeline cards with a
+// recording get a "▶ Replay" button; the Run selector shows a past run's
+// recorded incidents.
+let incs = [], incIds = new Set(), inc = null, incIdx = 0, incTimer = null;
+const recId = (run, seq) => `${run}-${String(seq).padStart(4, '0')}`;
+function curRun(){ return $('#runSel').value || (state && state.run) || ''; }
+function srcEvents(){
+  const r = $('#runSel').value;
+  if (!r) return events;
+  return incs.filter(m => m.run === r).map(m => m.event).sort((a, b) => a.t - b.t);
+}
+async function loadIncidents(){
+  try { incs = (await getJSON('/api/incidents')).incidents; } catch (e) { return; }
+  incIds = new Set(incs.map(m => m.id));
+  const sel = $('#runSel'), cur = sel.value;
+  const runs = [...new Set(incs.map(m => m.run).filter(Boolean))];
+  sel.innerHTML = '<option value="">Live (current run)</option>' +
+    runs.map(r => `<option value="${esc(r)}">${esc(r)} — ${incs.filter(m => m.run === r).length} recorded</option>`).join('');
+  sel.value = runs.includes(cur) ? cur : '';
+  renderTimeline(new Set());
+}
+$('#runSel').onchange = () => renderTimeline(new Set());
+function replayButton(e){
+  if (!(e.kind === 'reroute' || e.kind === 'link_down')) return '';
+  const id = recId(curRun(), e.seq);
+  if (incIds.has(id)) return `<button class="rbtn" data-rec="${esc(id)}">▶ Replay on map</button>`;
+  return Date.now()/1000 - e.t < 40 && !$('#runSel').value
+    ? '<div class="muted" style="font-size:12px;margin-top:6px">recording… (replay available ~20 s after the event)</div>' : '';
+}
+async function openIncident(id){
+  stopPlay();
+  try { inc = await getJSON('/api/incident?id=' + encodeURIComponent(id)); } catch (e) { return; }
+  if (!inc || !inc.frames || !inc.frames.length) return;
+  const e = inc.event, t = incType(e), [head, det, paths] = story(e);
+  $('#incHead').innerHTML = `<div class="ev ${t}" style="margin:0"><div class="box" style="border:0;padding:0">
+    <div class="when">${ICON[t] || ''} ${new Date(e.t*1000).toLocaleString([], {hour12:false})} · step ${e.step} · run ${esc(inc.run || '—')}</div>
+    <div class="head">${head}</div>${det ? `<div class="det">${det}</div>` : ''}${paths}</div></div>`;
+  $('#incLog').textContent = (inc.log && inc.log.length) ? inc.log.join('\n') : '(no log lines saved for this incident)';
+  $('#incSlider').max = inc.frames.length - 1;
+  $('#replay').style.display = 'flex';
+  showFrame(Math.max(0, (inc.at || 0) - 2));
+}
+function incType(e){ return e.kind === 'reroute' ? e.trigger : e.kind; }
+function closeReplay(){ stopPlay(); $('#replay').style.display = 'none'; }
+$('#incClose').onclick = closeReplay;
+$('#replay').onclick = ev => { if (ev.target.id === 'replay') closeReplay(); };
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeReplay(); });
+function showFrame(i){
+  if (!inc) return;
+  incIdx = Math.max(0, Math.min(i, inc.frames.length - 1));
+  $('#incSlider').value = incIdx;
+  const stk = {};
+  for (let j = 0; j < incIdx; j++) renderMap($('#incMap'), Object.assign({switches: 14}, inc.frames[j]), stk, {});
+  const after = incIdx >= (inc.at || 0);
+  const st = Object.assign({switches: 14}, inc.frames[incIdx]);
+  renderMap($('#incMap'), st, stk, {focusFlow: inc.event.flow, oldPath: after ? inc.event.old : null});
+  const d = (incIdx - (inc.at || 0)) * 2, ph = $('#incPhase');
+  if (incIdx < inc.at) { ph.className = 'phase'; ph.textContent = `before · ${d} s`; }
+  else if (incIdx === inc.at) { ph.className = 'phase at'; ph.textContent = 'action taken'; }
+  else { ph.className = 'phase after'; ph.textContent = `after · +${d} s`; }
+  $('#incWhen').textContent = `poll ${incIdx + 1}/${inc.frames.length} · step ${st.step ?? '—'}`;
+}
+function stopPlay(){ if (incTimer) { clearInterval(incTimer); incTimer = null; } $('#incPlay').textContent = '▶ Play'; }
+$('#incPlay').onclick = () => {
+  if (!inc) return;
+  if (incTimer) { stopPlay(); return; }
+  if (incIdx >= inc.frames.length - 1) showFrame(0);
+  $('#incPlay').textContent = '⏸ Pause';
+  incTimer = setInterval(() => { if (incIdx >= inc.frames.length - 1) stopPlay(); else showFrame(incIdx + 1); }, 1000);
+};
+$('#incPrev').onclick = () => { stopPlay(); showFrame(incIdx - 1); };
+$('#incNext').onclick = () => { stopPlay(); showFrame(incIdx + 1); };
+$('#incSlider').oninput = ev => { stopPlay(); showFrame(+ev.target.value); };
+loadIncidents();
+setInterval(loadIncidents, 8000);
+
+// ---------------------------------------------------------------- state + connection
+async function pollState(){
+  try { state = await getJSON('/api/state'); } catch (e) { state = null; }
+  drawMap(); drawFlows(); drawBanner();
+  const d = $('#c-deploy .dot');
+  d.className = 'dot ' + (state && state.live ? 'ok' : state && state.available ? 'warn' : 'bad');
+  $('#c-deploy span:last-child').textContent = state && state.live ? `Controller · step ${state.step}` : 'Controller stopped';
+  $('#c-run span').textContent = state && state.run ? 'run ' + state.run : 'run —';
+}
+async function pollConn(){
+  let c = null;
+  try { c = await getJSON('/api/connection'); } catch (e) {}
+  $('#c-onos .dot').className = 'dot ' + (c && c.onos_ok ? 'ok' : 'bad');
+  $('#c-onos span:last-child').textContent = c && c.onos_ok ? 'ONOS connected' : 'ONOS unreachable';
+  if (!c) {
+    $('#c-mininet .dot').className = 'dot bad';
+    $('#c-mininet span:last-child').textContent = 'Mininet unknown';
+    return;
+  }
+  const kv = rows => rows.map(([k,v]) => `<div><span>${k}</span><span>${esc(v)}</span></div>`).join('');
+  $('#k-onos').innerHTML = kv([['Address', c.onos_url], ['Status', c.onos_ok ? 'connected ✅' : 'not reachable ❌'],
+    ['Switches', c.devices ?? '—'], ['Links (directed)', c.links ?? '—']].concat(c.onos_error ? [['Error', c.onos_error]] : []));
+  const expSw = c.topology ? c.topology.switches : 14;
+  const expLk = c.topology ? c.topology.links * 2 : 42;
+  const swUp  = c.devices_up ?? 0;
+  const lkUp  = c.links_up ?? 0;
+  const stale = c.onos_ok && c.devices != null ? Math.max(0, c.devices - swUp) : 0;
+  const mnStatus = !c.onos_ok ? 'unknown (ONOS offline)'
+    : swUp >= expSw && lkUp >= expLk ? 'running ✅'
+    : swUp > 0 ? 'partial / discovering'
+    : 'stopped ❌';
+  $('#c-mininet .dot').className = 'dot ' + (!c.onos_ok ? 'bad'
+    : swUp >= expSw && lkUp >= expLk ? 'ok'
+    : swUp > 0 ? 'warn' : 'bad');
+  $('#c-mininet span:last-child').textContent = !c.onos_ok ? 'Mininet unknown'
+    : swUp > 0 ? `Mininet · ${swUp}/${expSw} up`
+    : 'Mininet stopped';
+  $('#k-mininet').innerHTML = kv([['Status', mnStatus],
+    ['Switches up', c.onos_ok ? `${swUp} / ${expSw}` : '—'],
+    ['Active links', c.onos_ok ? `${lkUp} / ${expLk}` : '—']]
+    .concat(stale ? [['Stale in ONOS', `${stale} (available: false)`]] : []));
+  const s = c.settings || {};
+  $('#k-deploy').innerHTML = kv([['Status', c.deploy_live ? 'running ✅' : 'stopped'],
+    ['Run', c.run || '—'], ['Last update', c.deploy_age_s != null ? c.deploy_age_s + ' s ago' : '—'],
+    ['Burst holds', s.behaviour_act ? 'on' : 'off'], ['Repeat-warning filter', s.quiet_repeats ? 'on' : 'off'],
+    ['Flow identity', s.port_aware ? '5-tuple (port-aware)' : 'host pair']]);
+  $('#k-model').innerHTML = kv([['Topology', c.topology ? c.topology.name : '—'],
+    ['Switches / links', c.topology ? c.topology.switches + ' / ' + c.topology.links : '—'],
+    ['Model files', (c.models || []).join(', ') || '—']]);
+}
+
+// ---------------------------------------------------------------- evaluate
+let evalLoaded = false;
+async function loadEval(run){
+  const btn = $('#runEval'); btn.disabled = true; btn.textContent = run ? 'Running…' : 'Loading…';
+  try {
+    const r = await getJSON('/api/eval?run=' + (run ? 1 : 0) + '&only=' + encodeURIComponent($('#only').value.trim()));
+    evalLoaded = true;
+    const res = r.results;
+    if (!res || !res.rows.length) { $('#evalTable').innerHTML = 'No results yet — run the demos, then press “Run evaluation”.'; $('#kpis').innerHTML=''; return; }
+    $('#evalInfo').textContent = 'results from ' + new Date(res.mtime * 1000).toLocaleString();
+    const rows = res.rows, tot = rows.find(x => x.run === 'TOTAL') || rows[rows.length - 1];
+    const frac = (a, b) => `${a}/${b}`;
+    const F = x => +x.reroutes_fault||0, D = x => +x.reroutes_degraded||0, R = x => +x.reroutes_reactive||0, P = x => +x.reroutes_proactive||0;
+    $('#kpis').innerHTML = [
+      ['Decision precision', pct(tot.decision_precision), frac(tot.decisions_right, tot.decisions_total) + ' alarms got the right action'],
+      ['Recall', +tot.issues ? pct(tot.recall) : 'no issue', frac((+tot.issues_caught_early||0) + (+tot.issues_caught_alarm||0), tot.issues) + ' real link issues caught'],
+      ['Reroutes valid', +tot.reroutes_judged ? pct(tot.reroutes_justified / tot.reroutes_judged) : 'n/a', frac(tot.reroutes_justified, tot.reroutes_judged) + ' reroutes had a real reason'],
+      ['Reroutes by type', `${F(tot)} / ${D(tot)} / ${R(tot)} / ${P(tot)}`, 'fault / degraded / reactive / proactive'],
+    ].map(([l,v,s]) => `<div class="kpi"><div class="s">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+    const runRows = rows.filter(x => x.run !== 'TOTAL');
+    const avgOf = vals => vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    const holdTot = x => (+x.hold_correct||0) + (+x.hold_wrong||0);
+    const avgPrec   = avgOf(runRows.filter(x => +x.decisions_total > 0).map(x => +x.decision_precision));
+    const avgRecall = avgOf(runRows.filter(x => +x.issues > 0).map(x => +x.recall));
+    const avgValid  = avgOf(runRows.filter(x => +x.reroutes_judged > 0).map(x => +x.reroutes_justified / +x.reroutes_judged));
+    const avgHold   = avgOf(runRows.filter(x => holdTot(x) > 0).map(x => +x.hold_correct / holdTot(x)));
+    $('#evalTable').className = '';
+    $('#evalTable').innerHTML = `<table><thead><tr><th>Run</th><th>Decision precision</th><th>Recall</th>
+      <th>Reroutes F / D / R / P</th><th>Reroutes valid</th><th>Holds valid</th></tr></thead><tbody>` +
+      runRows.map(x => `<tr><td class="mono">${esc(x.run)}</td>
+        <td>${+x.decisions_total ? pct(x.decision_precision) + ' (' + frac(x.decisions_right, x.decisions_total) + ')' : 'n/a'}</td>
+        <td>${+x.issues ? pct(x.recall) + ' (' + frac((+x.issues_caught_early||0)+(+x.issues_caught_alarm||0), x.issues) + ')' : 'no issue'}</td>
+        <td>${F(x)} / ${D(x)} / ${R(x)} / ${P(x)}</td>
+        <td>${+x.reroutes_judged ? pct(x.reroutes_justified / x.reroutes_judged) + ' (' + frac(x.reroutes_justified, x.reroutes_judged) + ')' : 'n/a'}</td>
+        <td>${holdTot(x) ? pct(+x.hold_correct / holdTot(x)) + ' (' + frac(x.hold_correct, holdTot(x)) + ')' : '—'}</td></tr>`).join('') +
+      `<tr style="font-weight:700"><td class="mono">AVERAGE</td>
+        <td>${avgPrec != null ? pct(avgPrec) : 'n/a'}</td>
+        <td>${avgRecall != null ? pct(avgRecall) : 'no issue'}</td>
+        <td>—</td>
+        <td>${avgValid != null ? pct(avgValid) : 'n/a'}</td>
+        <td>${avgHold != null ? pct(avgHold) : '—'}</td></tr>` +
+      '</tbody></table>';
+  } catch (e) {
+    $('#evalTable').innerHTML = 'Could not load results: ' + esc(e.message);
+  } finally { btn.disabled = false; btn.textContent = 'Run evaluation'; }
+}
+$('#runEval').onclick = () => loadEval(true);
+
+// ---------------------------------------------------------------- log evidence
+const EV_TAG = {fault:'fault', degraded:'degraded', reactive:'reactive', proactive:'proactive', hold:'hold'};
+function evLog(header, lines){
+  return `<div class="evlog"><table><thead><tr><th>${esc(header)}</th><th>meaning</th></tr></thead><tbody>` +
+    lines.map(l => `<tr class="${l.hot ? 'hot' : ''} ${l.key ? 'key' : ''}"><td>${esc(l.raw)}</td><td class="m">${esc(l.note || '')}</td></tr>`).join('') + '</tbody></table></div>';
+}
+function evItem(it){
+  const t = EV_TAG[it.trigger] || 'plan';
+  const label = it.kind === 'hold' ? 'Hold' : it.trigger + ' reroute';
+  const v = it.verdict === 'ok' ? 'CORRECT' : it.verdict === 'skip' ? 'NOT JUDGED' : 'WRONG';
+  return `<div class="evitem">
+    <span class="tag t-${t}">${ICON[t] || ''} ${esc(label)}</span>
+    <div class="sum">${esc(it.summary)}</div>
+    <div class="evstep"><div class="lbl">1 · AI decision<small>${it.kind === 'hold' ? 'holds.csv' : 'reroutes.csv'}</small></div>
+      <div>${evLog(it.decision_header, [{raw: it.decision_raw, note: '', key: true}])}</div></div>
+    <div class="evstep"><div class="lbl">2 · Measured<small>links.csv (ONOS)</small></div>
+      <div>${it.rows.length ? evLog(it.measured_header, it.rows) : '<span class="muted">no rows logged for this link</span>'}</div></div>
+    <div class="evstep"><div class="lbl">3 · Check</div>
+      <div>${esc(it.check)}<br><b>→ ${esc(it.result)}</b> &nbsp;<span class="verdict ${it.verdict}">${v}</span></div></div>
+  </div>`;
+}
+async function loadEvidence(){
+  const btn = $('#evShow'); btn.disabled = true; btn.textContent = 'Loading…';
+  try {
+    const runs = $('#evRun').value.split(',').map(x => x.trim()).filter(Boolean).join(',');
+    const r = await getJSON('/api/evidence?runs=' + encodeURIComponent(runs));
+    if (r.error) { $('#evBox').innerHTML = `<div class="empty">${esc(r.error)}</div>`; $('#evInfo').textContent = ''; return; }
+    if (!r.runs.length) { $('#evBox').innerHTML = '<div class="empty">No reroutes or holds logged for this selection.</div>'; $('#evInfo').textContent = ''; return; }
+    const c = r.runs.reduce((a, x) => a + x.correct, 0), j = r.runs.reduce((a, x) => a + x.judged, 0);
+    $('#evInfo').textContent = `${r.runs.length} run(s) · ${c}/${j} judged decisions correct`;
+    $('#evBox').innerHTML = r.runs.map(x => `<div class="evrun"><h4><span class="mono">${esc(x.run)}</span>
+        <span class="muted" style="font-weight:400">${x.correct}/${x.judged} correct</span></h4>${x.items.map(evItem).join('')}</div>`).join('') +
+      `<p class="muted" style="font-size:12px">${esc(r.key || '')}</p>`;
+  } catch (e) {
+    $('#evBox').innerHTML = `<div class="empty">Could not load evidence: ${esc(e.message)}</div>`;
+  } finally { btn.disabled = false; btn.textContent = 'Show evidence'; }
+}
+$('#evShow').onclick = loadEvidence;
+$('#evRun').onkeydown = e => { if (e.key === 'Enter') loadEvidence(); };
+$('#only').onkeydown = e => { if (e.key === 'Enter') loadEval(true); };
+
+// ---------------------------------------------------------------- start
+renderFilters(); renderCounts();
+pollState(); pollConn(); pollEvents();
+setInterval(pollState, 2000);
+setInterval(pollEvents, 2000);
+setInterval(pollConn, 5000);
+setInterval(() => { drawBanner(); }, 1000);
+</script>
+</body>
+</html>

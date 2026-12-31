@@ -1,0 +1,50 @@
+17:47:42  [Knowledge] Loaded 1000 episodes ✅
+17:47:42  [Agent] Models loaded ✅
+17:47:42  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+17:47:42  [Deploy] Connecting to ONOS...
+17:47:42  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+17:47:42  [Deploy] Connected ✅ Switches: 14 Edges: 42
+17:47:42  
+17:47:42  [Deploy] Verifying fallback pairs...
+17:47:42  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+17:47:42  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+17:47:42  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+17:47:42  [Deploy] Service table (server address + port → class):
+17:47:42    192.168.1.8/32     tcp:5002  → video    (patience 5)
+17:47:42    192.168.1.13/32    tcp:5002  → video    (patience 5)
+17:47:42    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+17:47:42  [Deploy] Cleared 0 stale RL rules at startup
+17:47:42  
+17:47:42  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+17:47:42  
+17:47:42  [Deploy] Repeat-warning filter: ON
+17:47:42  [Deploy] Log saved to ./knowledge/logs/demo1-174742.log
+17:48:05  [Plan] h4→h13 [tcp 44714→5001] | s4→s9→s12→s13
+17:48:07  [Plan] h4→h13 [tcp 44714→5001] | s4→s9→s12→s13
+17:48:09  [Class] h4→h13 [tcp 44714→5001] → service h4→h13 [tcp :5001] = bulk
+17:48:13  [Plan] h9→h12 [tcp 49434→5001] | s9→s12
+17:48:15  [Class] h9→h12 [tcp 49434→5001] → service h9→h12 [tcp :5001] = unknown
+17:48:21  [Deploy] step 20 | active flows: 2 | congested edges: 0
+17:48:23  [Plan] h9→h12 [tcp 45292→5001] | s9→s12
+17:48:23    [Reroute 🔮] (proactive) h4→h13 [tcp 44714→5001] | s4→s9→s12→s13 → s4→s9→s10→s13
+17:48:26    [Quiet 🔕] s9→s12: already handled (flow moved off at step 21), steady at 0.74 — not repeating the warning
+17:48:26  [Plan] h4→h13 [tcp 44714→5001] | s4→s9→s10→s13
+17:48:26  [Plan] h9→h12 [tcp 45292→5001] | s9→s12
+17:48:28  [Plan] h4→h13 [tcp 44714→5001] | s4→s9→s10→s13
+17:48:28  [Plan] h9→h12 [tcp 45292→5001] | s9→s12
+17:48:34  [Plan] h9→h12 [tcp 59904→5001] | s9→s12
+17:48:36  [Plan] h9→h12 [tcp 59904→5001] | s9→s12
+17:48:48  [Rhythm] h4→h13 [tcp :5001] (bulk): steady (mean 4.5Mbps, variation 0.03)
+17:48:48  [Plan] h9→h12 [tcp 40192→5001] | s9→s12
+17:48:50  [Plan] h9→h12 [tcp 40192→5001] | s9→s12
+17:48:52  [Rhythm] h9→h12 [tcp :5001] (unknown): irregular (mean 2.2Mbps, variation 0.47)
+17:48:52  [Plan] h9→h12 [tcp 40192→5001] | s9→s12
+17:49:03  [Deploy] step 40 | active flows: 5 | congested edges: 0
+17:49:23  [Knowledge] Saved 1000 episodes ✅
+17:49:44  [Deploy] step 60 | active flows: 5 | congested edges: 0
+17:50:25  [Rhythm] h4→h13 [tcp :5001] (bulk): irregular (mean 4.0Mbps, variation 0.34)
+17:50:25  [Deploy] step 80 | active flows: 0 | congested edges: 0
+17:50:29  
+17:50:29  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+17:50:29  [Knowledge] Saved 1000 episodes ✅
+17:50:29  [Deploy] Stopped ✅

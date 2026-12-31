@@ -1,0 +1,85 @@
+15:58:38  [Knowledge] Loaded 1000 episodes ✅
+15:58:38  [Agent] Models loaded ✅
+15:58:38  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+15:58:38  [Deploy] Connecting to ONOS...
+15:58:38  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+15:58:38  [Deploy] Connected ✅ Switches: 14 Edges: 42
+15:58:38  
+15:58:38  [Deploy] Verifying fallback pairs...
+15:58:38  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+15:58:38  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+15:58:38  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+15:58:38  [Deploy] Service table (server address + port → class):
+15:58:38    192.168.1.8/32     tcp:5002  → video    (patience 5)
+15:58:38    192.168.1.13/32    tcp:5002  → video    (patience 5)
+15:58:38    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+15:58:38  [Deploy] Cleared 0 stale RL rules at startup
+15:58:38  
+15:58:38  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+15:58:38  
+15:58:38  [Deploy] Repeat-warning filter: ON
+15:58:38  [Deploy] Log saved to ./knowledge/logs/canvademo-155838.log
+15:59:09  [Plan] h4→h13 [tcp 40978→5001] | s4→s9→s10→s13
+15:59:11  [Plan] h4→h13 [tcp 40978→5001] | s4→s9→s10→s13
+15:59:14  [Class] h4→h13 [tcp 40978→5001] → service h4→h13 [tcp :5001] = bulk
+15:59:14  [Plan] h4→h13 [tcp 40978→5001] | s4→s9→s10→s13
+15:59:18  [Deploy] step 20 | active flows: 1 | congested edges: 0
+15:59:20  [Plan] h9→h10 [tcp 47260→5001] | s9→s10
+15:59:22  [Plan] h9→h10 [tcp 47260→5001] | s9→s10
+15:59:24  [Class] h9→h10 [tcp 47260→5001] → service h9→h10 [tcp :5001] = unknown
+15:59:30  [Plan] h9→h10 [tcp 44538→5001] | s9→s10
+15:59:32  [Plan] h9→h10 [tcp 44538→5001] | s9→s10
+15:59:39  [Plan] h9→h10 [tcp 36252→5001] | s9→s10
+15:59:53  [Rhythm] h4→h13 [tcp :5001] (bulk): steady (mean 4.5Mbps, variation 0.04)
+15:59:55  [Plan] h9→h10 [tcp 42246→5001] | s9→s10
+15:59:55    [Reroute 🔮] (proactive) h4→h13 [tcp 40978→5001] | s4→s9→s10→s13 → s4→s9→s12→s13
+15:59:57    [Quiet 🔕] s9→s10: already handled (flow moved off at step 38), steady at 0.84 — not repeating the warning
+15:59:58  [Plan] h4→h13 [tcp 40978→5001] | s4→s9→s12→s13
+15:59:58  [Plan] h9→h10 [tcp 42246→5001] | s9→s10
+16:00:00  [Deploy] step 40 | active flows: 5 | congested edges: 1
+16:00:04  [Rhythm] h9→h10 [tcp :5001] (unknown): irregular (mean 6.6Mbps, variation 0.51)
+16:00:20  [Knowledge] Saved 1000 episodes ✅
+16:00:41  [Deploy] step 60 | active flows: 5 | congested edges: 0
+16:01:22  [Deploy] step 80 | active flows: 5 | congested edges: 1
+16:01:53  [Rhythm] h9→h10 [tcp :5001] (unknown): steady (mean 11.4Mbps, variation 0.30)
+16:02:04  [Deploy] step 100 | active flows: 5 | congested edges: 0
+16:02:04  [Knowledge] Saved 1000 episodes ✅
+16:02:45  [Deploy] step 120 | active flows: 5 | congested edges: 0
+16:03:14  [Plan] h2→h8 [tcp 43424→5002] | s2→s8
+16:03:16  [Plan] h2→h8 [tcp 43424→5002] | s2→s8
+16:03:18  [Plan] h2→h8 [tcp 43424→5002] | s2→s8
+16:03:20  [Class] h2→h8 [tcp 43424→5002] → service h2→h8 [tcp :5002] = video
+16:03:22  [Rhythm] h4→h13 [tcp :5001] (bulk): irregular (mean 3.9Mbps, variation 0.35)
+16:03:22  [Rhythm] h9→h10 [tcp :5001] (unknown): irregular (mean 11.6Mbps, variation 0.35)
+16:03:26  [Deploy] step 140 | active flows: 1 | congested edges: 0
+16:03:30    [Hold ⏸] h2→h8 [tcp 43424→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+16:03:32    [Hold ⏸] h2→h8 [tcp 43424→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+16:03:47  [Knowledge] Saved 1000 episodes ✅
+16:04:03  [Rhythm] h2→h8 [tcp :5002] (video): irregular (mean 5.2Mbps, variation 0.69)
+16:04:07  [Deploy] step 160 | active flows: 1 | congested edges: 0
+16:04:13  [Rhythm 🎵] h2→h8 [tcp :5002] (video): PERIODIC — repeats every ~21s, match 0.78, mean 4.3Mbps
+16:04:26    [Hold ⏸] h2→h8 [tcp 43424→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+16:04:28    [Hold ⏸] h2→h8 [tcp 43424→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+16:04:48  [Deploy] step 180 | active flows: 1 | congested edges: 0
+16:05:29  [Deploy] step 200 | active flows: 1 | congested edges: 0
+16:05:29  [Knowledge] Saved 1000 episodes ✅
+16:06:10  [Deploy] step 220 | active flows: 0 | congested edges: 0
+16:06:51  [Deploy] step 240 | active flows: 0 | congested edges: 0
+16:07:12  [Knowledge] Saved 1000 episodes ✅
+16:07:32  [Deploy] step 260 | active flows: 0 | congested edges: 0
+16:08:13  [Deploy] step 280 | active flows: 0 | congested edges: 0
+16:08:54  [Deploy] step 300 | active flows: 0 | congested edges: 0
+16:08:54  [Knowledge] Saved 1000 episodes ✅
+16:09:35  [Deploy] step 320 | active flows: 0 | congested edges: 0
+16:10:16  [Deploy] step 340 | active flows: 0 | congested edges: 0
+16:10:36  [Knowledge] Saved 1000 episodes ✅
+16:10:57  [Deploy] step 360 | active flows: 0 | congested edges: 0
+16:11:38  [Deploy] step 380 | active flows: 0 | congested edges: 0
+16:12:18  [Deploy] step 400 | active flows: 0 | congested edges: 0
+16:12:18  [Knowledge] Saved 1000 episodes ✅
+16:12:59  [Deploy] step 420 | active flows: 0 | congested edges: 0
+16:13:40  [Deploy] step 440 | active flows: 0 | congested edges: 0
+16:13:53  
+16:13:53  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+16:13:53  [Knowledge] Saved 1000 episodes ✅
+16:13:53  [Deploy] Stopped ✅

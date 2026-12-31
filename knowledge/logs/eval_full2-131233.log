@@ -1,0 +1,867 @@
+13:12:33  [Knowledge] Loaded 1000 episodes ✅
+13:12:33  [Agent] Models loaded ✅
+13:12:33  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+13:12:33  [Deploy] Connecting to ONOS...
+13:12:33  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+13:12:33  [Deploy] Connected ✅ Switches: 14 Edges: 42
+13:12:33  
+13:12:33  [Deploy] Verifying fallback pairs...
+13:12:33  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+13:12:33  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+13:12:33  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+13:12:33  [Deploy] Service table (server address + port → class):
+13:12:33    192.168.1.8/32     tcp:5002  → video    (patience 5)
+13:12:33    192.168.1.13/32    tcp:5002  → video    (patience 5)
+13:12:33    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+13:12:33  [Deploy] Cleared 0 stale RL rules at startup
+13:12:33  
+13:12:33  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+13:12:33  
+13:12:33  [Deploy] Repeat-warning filter: ON
+13:12:33  [Deploy] Log saved to ./knowledge/logs/eval_full2-131233.log
+13:12:50  [Plan] h4→h5 [tcp 35606→5001] | s4→s5
+13:12:50  [Plan] h1→h14 [tcp 45118→5001] | s1→s3→s6→s14
+13:12:50  [Plan] h6→h9 [tcp 50912→5001] | s6→s13→s12→s9
+13:12:50  [Plan] h7→h11 [tcp 46316→5001] | s7→s8→s11
+13:12:52  [Plan] h4→h5 [tcp 35606→5001] | s4→s5
+13:12:52  [Plan] h1→h14 [tcp 45118→5001] | s1→s3→s6→s14
+13:12:52  [Plan] h6→h9 [tcp 50912→5001] | s6→s13→s10→s9
+13:12:52  [Plan] h7→h11 [tcp 46316→5001] | s7→s8→s11
+13:12:54  [Class] h6→h9 [tcp 50912→5001] → service h6→h9 [tcp :5001] = unknown
+13:12:54  [Class] h7→h11 [tcp 46316→5001] → service h7→h11 [tcp :5001] = unknown
+13:12:54  [Class] h1→h14 [tcp 45118→5001] → service h1→h14 [tcp :5001] = unknown
+13:12:55  [Plan] h4→h5 [tcp 35606→5001] | s4→s5
+13:12:57  [Class] h4→h5 [tcp 35606→5001] → service h4→h5 [tcp :5001] = unknown
+13:13:13  [Deploy] step 20 | active flows: 4 | congested edges: 0
+13:13:34  [Rhythm] h6→h9 [tcp :5001] (unknown): irregular (mean 1.3Mbps, variation 0.77)
+13:13:34  [Rhythm] h7→h11 [tcp :5001] (unknown): irregular (mean 1.3Mbps, variation 0.77)
+13:13:34  [Rhythm] h1→h14 [tcp :5001] (unknown): irregular (mean 1.3Mbps, variation 0.81)
+13:13:36  [Plan] h4→h13 [tcp 39632→5001] | s4→s9→s12→s13
+13:13:38  [Plan] h4→h13 [tcp 39632→5001] | s4→s9→s12→s13
+13:13:40  [Class] h4→h13 [tcp 39632→5001] → service h4→h13 [tcp :5001] = bulk
+13:13:40  [Rhythm] h4→h5 [tcp :5001] (unknown): irregular (mean 1.2Mbps, variation 0.88)
+13:13:45  [Plan] h9→h12 [tcp 53902→5010] | s9→s12
+13:13:47  [Plan] h9→h12 [tcp 53902→5010] | s9→s12
+13:13:49  [Plan] h9→h12 [tcp 53902→5010] | s9→s12
+13:13:51  [Class] h9→h12 [tcp 53902→5010] → service h9→h12 [tcp :5010] = unknown
+13:13:55  [Plan] h9→h12 [tcp 57884→5010] | s9→s12
+13:13:55  [Deploy] step 40 | active flows: 3 | congested edges: 0
+13:13:57  [Plan] h9→h12 [tcp 57884→5010] | s9→s12
+13:13:59  [Plan] h9→h12 [tcp 57884→5010] | s9→s12
+13:13:59    [Reroute 🔮] (proactive) h4→h13 [tcp 39632→5001] | s4→s9→s12→s13 → s4→s9→s10→s13
+13:14:01    [Quiet 🔕] s9→s12: already handled (flow moved off at step 42), steady at 0.64 — not repeating the warning
+13:14:05  [Plan] h9→h12 [tcp 57900→5010] | s9→s12
+13:14:08  [Plan] h9→h12 [tcp 57900→5010] | s9→s12
+13:14:16  [Knowledge] Saved 1000 episodes ✅
+13:14:24  [Rhythm] h4→h13 [tcp :5001] (bulk): irregular (mean 3.9Mbps, variation 0.36)
+13:14:30  [Plan] h1→h7 [tcp 50650→5001] | s1→s2→s8→s7
+13:14:32  [Plan] h1→h7 [tcp 50650→5001] | s1→s2→s8→s7
+13:14:34  [Class] h1→h7 [tcp 50650→5001] → service h1→h7 [tcp :5001] = unknown
+13:14:34  [Rhythm] h9→h12 [tcp :5010] (unknown): irregular (mean 1.3Mbps, variation 0.96)
+13:14:37  [Deploy] step 60 | active flows: 1 | congested edges: 0
+13:14:45  [Plan] h1→h2 [tcp 43960→5010] | s1→s2
+13:14:47  [Class] h1→h2 [tcp 43960→5010] → service h1→h2 [tcp :5010] = unknown
+13:14:51  [Plan] h1→h2 [tcp 58340→5010] | s1→s2
+13:14:53  [Plan] h1→h2 [tcp 58340→5010] | s1→s2
+13:14:59  [Plan] h1→h2 [tcp 48798→5010] | s1→s2
+13:15:10  [Rhythm] h1→h7 [tcp :5001] (unknown): steady (mean 3.3Mbps, variation 0.05)
+13:15:10  [Plan] h1→h2 [tcp 54458→5010] | s1→s2
+13:15:10    [Reroute 🔮] (proactive) h1→h7 [tcp 50650→5001] | s1→s2→s8→s7 → s1→s4→s5→s7
+13:15:16    [Quiet 🔕] s1→s2: already handled (flow moved off at step 76), steady at 0.80 — not repeating the warning
+13:15:18  [Deploy] step 80 | active flows: 5 | congested edges: 1
+13:15:20  [Rhythm] h1→h2 [tcp :5010] (unknown): irregular (mean 3.6Mbps, variation 0.58)
+13:15:41  [Rhythm] h1→h7 [tcp :5001] (unknown): irregular (mean 2.7Mbps, variation 0.48)
+13:15:45  [Plan] h11→h9 [tcp 52556→5001] | s11→s12→s9
+13:15:47  [Plan] h11→h9 [tcp 52556→5001] | s11→s12→s9
+13:15:49  [Plan] h11→h9 [tcp 52556→5001] | s11→s12→s9
+13:15:51  [Class] h11→h9 [tcp 52556→5001] → service h11→h9 [tcp :5001] = unknown
+13:15:55  [Plan] h11→h12 [tcp 51398→5010] | s11→s12
+13:15:57  [Plan] h11→h12 [tcp 51398→5010] | s11→s12
+13:15:59  [Class] h11→h12 [tcp 51398→5010] → service h11→h12 [tcp :5010] = unknown
+13:16:00  [Deploy] step 100 | active flows: 2 | congested edges: 0
+13:16:00  [Knowledge] Saved 1000 episodes ✅
+13:16:06  [Plan] h11→h12 [tcp 51400→5010] | s11→s12
+13:16:08  [Plan] h11→h12 [tcp 51400→5010] | s11→s12
+13:16:08    [Reroute 🔮] (proactive) h11→h9 [tcp 52556→5001] | s11→s12→s9 → s11→s10→s9
+13:16:10    [Quiet 🔕] s11→s12: already handled (flow moved off at step 104), steady at 0.56 — not repeating the warning
+13:16:10  [Plan] h11→h12 [tcp 58292→5010] | s11→s12
+13:16:12  [Plan] h11→h12 [tcp 58292→5010] | s11→s12
+13:16:14  [Plan] h11→h12 [tcp 58292→5010] | s11→s12
+13:16:35  [Rhythm] h11→h9 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.45)
+13:16:41  [Plan] h6→h8 [tcp 46766→5001] | s6→s3→s2→s8
+13:16:41  [Deploy] step 120 | active flows: 1 | congested edges: 0
+13:16:43  [Plan] h6→h8 [tcp 46766→5001] | s6→s5→s7→s8
+13:16:45  [Class] h6→h8 [tcp 46766→5001] → service h6→h8 [tcp :5001] = unknown
+13:16:45  [Rhythm] h11→h12 [tcp :5010] (unknown): irregular (mean 1.4Mbps, variation 0.95)
+13:16:51  [Plan] h3→h2 [tcp 37884→5010] | s3→s2
+13:16:53  [Plan] h3→h2 [tcp 37884→5010] | s3→s2
+13:16:55  [Class] h3→h2 [tcp 37884→5010] → service h3→h2 [tcp :5010] = unknown
+13:17:00  [Plan] h3→h2 [tcp 36630→5010] | s3→s2
+13:17:02  [Plan] h3→h2 [tcp 36630→5010] | s3→s2
+13:17:04  [Plan] h3→h2 [tcp 36630→5010] | s3→s2
+13:17:06  [Plan] h3→h2 [tcp 51116→5010] | s3→s2
+13:17:08  [Plan] h3→h2 [tcp 51116→5010] | s3→s2
+13:17:20  [Plan] h3→h2 [tcp 37162→5010] | s3→s2
+13:17:22  [Plan] h3→h2 [tcp 37162→5010] | s3→s2
+13:17:22  [Deploy] step 140 | active flows: 5 | congested edges: 0
+13:17:24  [Rhythm] h6→h8 [tcp :5001] (unknown): steady (mean 3.4Mbps, variation 0.05)
+13:17:24  [Plan] h3→h2 [tcp 37162→5010] | s3→s2
+13:17:39  [Rhythm] h3→h2 [tcp :5010] (unknown): irregular (mean 3.8Mbps, variation 0.50)
+13:17:43  [Knowledge] Saved 1000 episodes ✅
+13:17:55  [Rhythm] h6→h8 [tcp :5001] (unknown): irregular (mean 2.9Mbps, variation 0.41)
+13:17:55  [Plan] h8→h13 [tcp 60472→5001] | s8→s11→s10→s13
+13:17:57  [Plan] h8→h13 [tcp 60472→5001] | s8→s11→s10→s13
+13:17:59  [Plan] h8→h13 [tcp 60472→5001] | s8→s11→s10→s13
+13:18:01  [Class] h8→h13 [tcp 60472→5001] → service h8→h13 [tcp :5001] = bulk
+13:18:03  [Deploy] step 160 | active flows: 1 | congested edges: 0
+13:18:05  [Plan] h8→h11 [tcp 42652→5010] | s8→s11
+13:18:08  [Plan] h8→h11 [tcp 42652→5010] | s8→s11
+13:18:10  [Class] h8→h11 [tcp 42652→5010] → service h8→h11 [tcp :5010] = unknown
+13:18:16  [Plan] h8→h11 [tcp 42666→5010] | s8→s11
+13:18:18  [Plan] h8→h11 [tcp 42666→5010] | s8→s11
+13:18:20  [Plan] h8→h11 [tcp 60196→5010] | s8→s11
+13:18:22  [Plan] h8→h11 [tcp 60196→5010] | s8→s11
+13:18:24  [Plan] h8→h11 [tcp 60196→5010] | s8→s11
+13:18:30    [Reroute 🔮] (proactive) h8→h13 [tcp 60472→5001] | s8→s11→s10→s13 → s8→s11→s12→s13
+13:18:32  [Plan] h8→h13 [tcp 60472→5001] | s8→s11→s12→s13
+13:18:34  [Plan] h8→h11 [tcp 34514→5010] | s8→s11
+13:18:36  [Plan] h8→h11 [tcp 34514→5010] | s8→s11
+13:18:39  [Plan] h8→h11 [tcp 34514→5010] | s8→s11
+13:18:45  [Rhythm] h8→h13 [tcp :5001] (bulk): steady (mean 3.3Mbps, variation 0.06)
+13:18:45  [Deploy] step 180 | active flows: 5 | congested edges: 1
+13:18:55  [Rhythm] h8→h11 [tcp :5010] (unknown): irregular (mean 5.7Mbps, variation 0.63)
+13:18:59  [Rhythm] h8→h13 [tcp :5001] (bulk): irregular (mean 3.0Mbps, variation 0.32)
+13:19:05  [Plan] h9→h14 [tcp 50768→5001] | s9→s10→s11→s14
+13:19:08  [Plan] h9→h14 [tcp 50768→5001] | s9→s10→s11→s14
+13:19:10  [Class] h9→h14 [tcp 50768→5001] → service h9→h14 [tcp :5001] = unknown
+13:19:16  [Plan] h10→h11 [tcp 59338→5010] | s10→s11
+13:19:18  [Plan] h10→h11 [tcp 59338→5010] | s10→s11
+13:19:20  [Class] h10→h11 [tcp 59338→5010] → service h10→h11 [tcp :5010] = unknown
+13:19:26  [Plan] h10→h11 [tcp 55814→5010] | s10→s11
+13:19:26  [Deploy] step 200 | active flows: 3 | congested edges: 0
+13:19:26  [Knowledge] Saved 1000 episodes ✅
+13:19:28  [Plan] h10→h11 [tcp 55814→5010] | s10→s11
+13:19:36  [Plan] h10→h11 [tcp 55818→5010] | s10→s11
+13:19:38  [Plan] h10→h11 [tcp 55818→5010] | s10→s11
+13:19:41    [Reroute 🔮] (proactive) h9→h14 [tcp 50768→5001] | s9→s10→s11→s14 → s9→s12→s11→s14
+13:19:43    [Quiet 🔕] s10→s11: already handled (flow moved off at step 207), steady at 0.69 — not repeating the warning
+13:19:43  [Plan] h9→h14 [tcp 50768→5001] | s9→s12→s11→s14
+13:19:59  [Rhythm] h9→h14 [tcp :5001] (unknown): irregular (mean 2.6Mbps, variation 0.50)
+13:19:59  [Rhythm] h10→h11 [tcp :5010] (unknown): irregular (mean 3.1Mbps, variation 0.66)
+13:20:05  [Plan] h4→h11 [tcp 43604→5001] | s4→s9→s12→s11
+13:20:07  [Plan] h4→h11 [tcp 43604→5001] | s4→s9→s12→s11
+13:20:07  [Deploy] step 220 | active flows: 1 | congested edges: 0
+13:20:10  [Class] h4→h11 [tcp 43604→5001] → service h4→h11 [tcp :5001] = unknown
+13:20:16  [Plan] h9→h12 [tcp 42296→5010] | s9→s12
+13:20:18  [Plan] h9→h12 [tcp 42296→5010] | s9→s12
+13:20:20  [Class] h9→h12 [tcp 42296→5010] → service h9→h12 [tcp :5010] = unknown
+13:20:26  [Plan] h9→h12 [tcp 52246→5010] | s9→s12
+13:20:28  [Plan] h9→h12 [tcp 52246→5010] | s9→s12
+13:20:30  [Plan] h9→h12 [tcp 33538→5010] | s9→s12
+13:20:32  [Plan] h9→h12 [tcp 33538→5010] | s9→s12
+13:20:32    [Reroute 🔮] (proactive) h4→h11 [tcp 43604→5001] | s4→s9→s12→s11 → s4→s9→s10→s11
+13:20:34    [Quiet 🔕] s9→s12: already handled (flow moved off at step 232), steady at 0.65 — not repeating the warning
+13:20:49  [Deploy] step 240 | active flows: 4 | congested edges: 0
+13:20:55  [Rhythm] h4→h11 [tcp :5001] (unknown): irregular (mean 2.2Mbps, variation 0.61)
+13:21:01  [Plan] h5→h10 [tcp 44284→5001] | s5→s4→s9→s10
+13:21:03  [Plan] h5→h10 [tcp 44284→5001] | s5→s4→s9→s10
+13:21:05  [Class] h5→h10 [tcp 44284→5001] → service h5→h10 [tcp :5001] = unknown
+13:21:05  [Rhythm] h9→h12 [tcp :5010] (unknown): irregular (mean 1.4Mbps, variation 0.96)
+13:21:09  [Knowledge] Saved 1000 episodes ✅
+13:21:11  [Plan] h5→h4 [tcp 52604→5010] | s5→s4
+13:21:13  [Plan] h5→h4 [tcp 52604→5010] | s5→s4
+13:21:15  [Class] h5→h4 [tcp 52604→5010] → service h5→h4 [tcp :5010] = unknown
+13:21:22  [Plan] h5→h4 [tcp 50158→5010] | s5→s4
+13:21:24  [Plan] h5→h4 [tcp 50158→5010] | s5→s4
+13:21:26  [Plan] h5→h4 [tcp 41446→5010] | s5→s4
+13:21:28  [Plan] h5→h4 [tcp 41446→5010] | s5→s4
+13:21:28    [Reroute 🔮] (proactive) h5→h10 [tcp 44284→5001] | s5→s4→s9→s10 → s5→s6→s13→s10
+13:21:30    [Quiet 🔕] s5→s4: already handled (flow moved off at step 259), steady at 0.63 — not repeating the warning
+13:21:30  [Deploy] step 260 | active flows: 4 | congested edges: 0
+13:21:49  [Rhythm] h5→h10 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.55)
+13:21:55  [Plan] h10→h12 [tcp 36476→5001] | s10→s13→s12
+13:21:57  [Class] h10→h12 [tcp 36476→5001] → service h10→h12 [tcp :5001] = unknown
+13:22:01  [Rhythm] h5→h4 [tcp :5010] (unknown): irregular (mean 1.5Mbps, variation 0.95)
+13:22:05  [Plan] h10→h13 [tcp 42024→5010] | s10→s13
+13:22:07  [Plan] h10→h13 [tcp 42024→5010] | s10→s13
+13:22:09  [Plan] h10→h13 [tcp 42024→5010] | s10→s13
+13:22:11  [Class] h10→h13 [tcp 42024→5010] → service h10→h13 [tcp :5010] = unknown
+13:22:11  [Deploy] step 280 | active flows: 2 | congested edges: 0
+13:22:15  [Plan] h10→h13 [tcp 51938→5010] | s10→s13
+13:22:17  [Plan] h10→h13 [tcp 51938→5010] | s10→s13
+13:22:26  [Plan] h10→h13 [tcp 51952→5010] | s10→s13
+13:22:28  [Plan] h10→h13 [tcp 51952→5010] | s10→s13
+13:22:32    [Reroute 🔮] (proactive) h10→h12 [tcp 36476→5001] | s10→s13→s12 → s10→s11→s12
+13:22:34  [Rhythm] h10→h12 [tcp :5001] (unknown): steady (mean 3.3Mbps, variation 0.04)
+13:22:34    [Quiet 🔕] s10→s13: already handled (flow moved off at step 290), steady at 0.63 — not repeating the warning
+13:22:34  [Plan] h10→h12 [tcp 36476→5001] | s10→s11→s12
+13:22:36  [Plan] h10→h13 [tcp 57490→5010] | s10→s13
+13:22:38  [Plan] h10→h13 [tcp 57490→5010] | s10→s13
+13:22:44  [Rhythm] h10→h13 [tcp :5010] (unknown): irregular (mean 5.4Mbps, variation 0.47)
+13:22:52  [Deploy] step 300 | active flows: 5 | congested edges: 0
+13:22:53  [Knowledge] Saved 1000 episodes ✅
+13:23:01  [Rhythm] h10→h12 [tcp :5001] (unknown): irregular (mean 2.7Mbps, variation 0.49)
+13:23:07  [Plan] h13→h4 [tcp 44694→5001] | s13→s12→s9→s4
+13:23:09  [Plan] h13→h4 [tcp 44694→5001] | s13→s12→s9→s4
+13:23:11  [Class] h13→h4 [tcp 44694→5001] → service h13→h4 [tcp :5001] = unknown
+13:23:21  [Plan] h12→h9 [tcp 54980→5010] | s12→s9
+13:23:23  [Plan] h12→h9 [tcp 54980→5010] | s12→s9
+13:23:25  [Class] h12→h9 [tcp 54980→5010] → service h12→h9 [tcp :5010] = unknown
+13:23:25  [Plan] h12→h9 [tcp 47158→5010] | s12→s9
+13:23:27  [Plan] h12→h9 [tcp 47158→5010] | s12→s9
+13:23:30    [Reroute 🔮] (proactive) h13→h4 [tcp 44694→5001] | s13→s12→s9→s4 → s13→s6→s5→s4
+13:23:32    [Quiet 🔕] s12→s9: already handled (flow moved off at step 318), steady at 0.81 — not repeating the warning
+13:23:34  [Deploy] step 320 | active flows: 3 | congested edges: 1
+13:23:50  [Rhythm] h13→h4 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.82)
+13:23:56  [Plan] h2→h8 [tcp 57482→5002] | s2→s8
+13:23:58  [Plan] h2→h8 [tcp 57482→5002] | s2→s8
+13:24:00  [Class] h2→h8 [tcp 57482→5002] → service h2→h8 [tcp :5002] = video
+13:24:12  [Rhythm] h12→h9 [tcp :5010] (unknown): irregular (mean 0.5Mbps, variation 1.72)
+13:24:12    [Hold ⏸] h2→h8 [tcp 57482→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:24:15  [Deploy] step 340 | active flows: 1 | congested edges: 0
+13:24:35  [Knowledge] Saved 1000 episodes ✅
+13:24:39    [Hold ⏸] h2→h8 [tcp 57482→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:24:41    [Hold ⏸] h2→h8 [tcp 57482→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+13:24:45  [Rhythm] h2→h8 [tcp :5002] (video): irregular (mean 4.8Mbps, variation 0.83)
+13:24:55  [Rhythm 🎵] h2→h8 [tcp :5002] (video): PERIODIC — repeats every ~20s, match 0.69, mean 4.3Mbps
+13:24:55  [Deploy] step 360 | active flows: 0 | congested edges: 0
+13:25:00  [Plan] h7→h8 [tcp 35574→5002] | s7→s8
+13:25:02  [Class] h7→h8 [tcp 35574→5002] → service h7→h8 [tcp :5002] = video
+13:25:02  [Rhythm] h2→h8 [tcp :5002] (video): irregular (mean 3.9Mbps, variation 1.03)
+13:25:08  [Rhythm 🎵] h2→h8 [tcp :5002] (video): PERIODIC — repeats every ~37s, match 0.69, mean 3.6Mbps
+13:25:14  [Rhythm] h2→h8 [tcp :5002] (video): irregular (mean 3.3Mbps, variation 1.20)
+13:25:18    [Hold ⏸] h7→h8 [tcp 35574→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:25:36  [Deploy] step 380 | active flows: 1 | congested edges: 0
+13:25:40  [Rhythm] h7→h8 [tcp :5002] (video): irregular (mean 3.3Mbps, variation 0.68)
+13:25:55  [Rhythm 🎵] h7→h8 [tcp :5002] (video): PERIODIC — repeats every ~25s, match 0.75, mean 3.2Mbps
+13:26:05  [Plan] h11→h8 [tcp 52586→5002] | s11→s8
+13:26:07  [Plan] h11→h8 [tcp 52586→5002] | s11→s8
+13:26:09  [Plan] h11→h8 [tcp 52586→5002] | s11→s8
+13:26:11  [Class] h11→h8 [tcp 52586→5002] → service h11→h8 [tcp :5002] = video
+13:26:13  [Rhythm] h7→h8 [tcp :5002] (video): irregular (mean 2.6Mbps, variation 0.99)
+13:26:17  [Deploy] step 400 | active flows: 1 | congested edges: 0
+13:26:17  [Knowledge] Saved 1000 episodes ✅
+13:26:54  [Rhythm] h11→h8 [tcp :5002] (video): irregular (mean 5.6Mbps, variation 0.64)
+13:26:58  [Deploy] step 420 | active flows: 1 | congested edges: 0
+13:27:04  [Rhythm 🎵] h11→h8 [tcp :5002] (video): PERIODIC — repeats every ~20s, match 0.73, mean 4.6Mbps
+13:27:14  [Plan] h6→h13 [tcp 43240→5002] | s6→s13
+13:27:16  [Plan] h6→h13 [tcp 43240→5002] | s6→s13
+13:27:18  [Plan] h6→h13 [tcp 43240→5002] | s6→s13
+13:27:21  [Class] h6→h13 [tcp 43240→5002] → service h6→h13 [tcp :5002] = video
+13:27:29  [Rhythm] h11→h8 [tcp :5002] (video): irregular (mean 3.3Mbps, variation 1.16)
+13:27:29    [Hold ⏸] h6→h13 [tcp 43240→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:27:31    [Hold ⏸] h6→h13 [tcp 43240→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+13:27:39  [Deploy] step 440 | active flows: 1 | congested edges: 0
+13:27:59    [Hold ⏸] h6→h13 [tcp 43240→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:27:59  [Knowledge] Saved 1000 episodes ✅
+13:28:05  [Rhythm] h6→h13 [tcp :5002] (video): irregular (mean 4.5Mbps, variation 0.82)
+13:28:12  [Rhythm 🎵] h11→h8 [tcp :5002] (video): PERIODIC — repeats every ~37s, match 0.50, mean 2.2Mbps
+13:28:14  [Rhythm 🎵] h6→h13 [tcp :5002] (video): PERIODIC — repeats every ~20s, match 0.80, mean 4.1Mbps
+13:28:20  [Rhythm] h6→h13 [tcp :5002] (video): irregular (mean 3.7Mbps, variation 1.03)
+13:28:20  [Plan] h10→h13 [tcp 57720→5002] | s10→s13
+13:28:20  [Deploy] step 460 | active flows: 1 | congested edges: 0
+13:28:22  [Class] h10→h13 [tcp 57720→5002] → service h10→h13 [tcp :5002] = video
+13:29:01  [Rhythm] h10→h13 [tcp :5002] (video): irregular (mean 6.9Mbps, variation 0.70)
+13:29:01  [Deploy] step 480 | active flows: 1 | congested edges: 1
+13:29:05    [Hold ⏸] h10→h13 [tcp 57720→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:29:07    [Hold ⏸] h10→h13 [tcp 57720→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+13:29:25  [Rhythm 🎵] h10→h13 [tcp :5002] (video): PERIODIC — repeats every ~29s, match 0.78, mean 5.7Mbps
+13:29:25  [Plan] h12→h13 [tcp 51102→5002] | s12→s13
+13:29:27  [Plan] h12→h13 [tcp 51102→5002] | s12→s13
+13:29:29  [Plan] h12→h13 [tcp 51102→5002] | s12→s13
+13:29:31  [Class] h12→h13 [tcp 51102→5002] → service h12→h13 [tcp :5002] = video
+13:29:35    [Hold ⏸] h12→h13 [tcp 51102→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:29:37    [Hold ⏸] h12→h13 [tcp 51102→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (2 of max 5 polls)
+13:29:42  [Deploy] step 500 | active flows: 1 | congested edges: 0
+13:29:42  [Knowledge] Saved 1000 episodes ✅
+13:29:44  [Rhythm] h10→h13 [tcp :5002] (video): irregular (mean 4.7Mbps, variation 1.08)
+13:30:14  [Rhythm] h12→h13 [tcp :5002] (video): irregular (mean 7.7Mbps, variation 0.66)
+13:30:22  [Deploy] step 520 | active flows: 1 | congested edges: 0
+13:30:24  [Rhythm 🎵] h12→h13 [tcp :5002] (video): PERIODIC — repeats every ~20s, match 0.67, mean 6.1Mbps
+13:30:30  [Rhythm] h12→h13 [tcp :5002] (video): irregular (mean 5.6Mbps, variation 0.99)
+13:30:31  [Plan] h4→h13 [tcp 50990→5001] | s4→s5→s6→s13
+13:30:33  [Plan] h4→h13 [tcp 50990→5001] | s4→s9→s12→s13
+13:30:35  [Class] h4→h13 [tcp 50990→5001] → service h4→h13 [tcp :5001] = bulk
+13:30:37  [Rhythm 🎵] h12→h13 [tcp :5002] (video): PERIODIC — repeats every ~37s, match 0.79, mean 5.1Mbps
+13:30:41  [Plan] h4→h5 [tcp 60848→5010] | s4→s5
+13:30:43  [Plan] h4→h5 [tcp 60848→5010] | s4→s5
+13:30:45  [Class] h4→h5 [tcp 60848→5010] → service h4→h5 [tcp :5010] = unknown
+13:30:49  [Rhythm] h12→h13 [tcp :5002] (video): irregular (mean 4.4Mbps, variation 1.23)
+13:30:51  [Plan] h4→h5 [tcp 38914→5010] | s4→s5
+13:30:53  [Plan] h4→h5 [tcp 38914→5010] | s4→s5
+13:30:55  [Plan] h4→h5 [tcp 41200→5010] | s4→s5
+13:30:57  [Plan] h4→h5 [tcp 41200→5010] | s4→s5
+13:30:59  [Plan] h4→h5 [tcp 41200→5010] | s4→s5
+13:31:03  [Deploy] step 540 | active flows: 4 | congested edges: 0
+13:31:12  [Plan] h4→h5 [tcp 49106→5010] | s4→s5
+13:31:14  [Plan] h4→h5 [tcp 49106→5010] | s4→s5
+13:31:16  [Rhythm] h4→h13 [tcp :5001] (bulk): steady (mean 4.5Mbps, variation 0.06)
+13:31:24  [Knowledge] Saved 1000 episodes ✅
+13:31:30  [Rhythm] h4→h5 [tcp :5010] (unknown): irregular (mean 3.3Mbps, variation 0.47)
+13:31:32  [Rhythm 🎵] h12→h13 [tcp :5002] (video): PERIODIC — repeats every ~37s, match 0.50, mean 2.9Mbps
+13:31:44  [Rhythm] h4→h13 [tcp :5001] (bulk): irregular (mean 3.8Mbps, variation 0.41)
+13:31:44  [Plan] h8→h13 [tcp 44580→5001] | s8→s11→s10→s13
+13:31:44  [Deploy] step 560 | active flows: 6 | congested edges: 0
+13:31:46  [Class] h8→h13 [tcp 44580→5001] → service h8→h13 [tcp :5001] = bulk
+13:31:55  [Plan] h8→h11 [tcp 56924→5010] | s8→s11
+13:31:57  [Plan] h8→h11 [tcp 56924→5010] | s8→s11
+13:31:59  [Plan] h8→h11 [tcp 56924→5010] | s8→s11
+13:32:01  [Class] h8→h11 [tcp 56924→5010] → service h8→h11 [tcp :5010] = unknown
+13:32:05  [Plan] h8→h11 [tcp 58172→5010] | s8→s11
+13:32:07  [Plan] h8→h11 [tcp 58172→5010] | s8→s11
+13:32:09  [Plan] h8→h11 [tcp 58172→5010] | s8→s11
+13:32:15  [Plan] h8→h11 [tcp 58188→5010] | s8→s11
+13:32:17  [Plan] h8→h11 [tcp 58188→5010] | s8→s11
+13:32:19  [Plan] h8→h11 [tcp 58188→5010] | s8→s11
+13:32:25  [Rhythm] h8→h13 [tcp :5001] (bulk): steady (mean 3.3Mbps, variation 0.05)
+13:32:25  [Plan] h8→h11 [tcp 35450→5010] | s8→s11
+13:32:25  [Deploy] step 580 | active flows: 5 | congested edges: 1
+13:32:28  [Plan] h8→h11 [tcp 35450→5010] | s8→s11
+13:32:44  [Rhythm] h8→h11 [tcp :5010] (unknown): irregular (mean 6.0Mbps, variation 0.54)
+13:33:00  [Rhythm] h8→h13 [tcp :5001] (bulk): irregular (mean 2.9Mbps, variation 0.37)
+13:33:00  [Plan] h9→h13 [tcp 33026→5001] | s9→s12→s13
+13:33:02  [Plan] h9→h13 [tcp 33026→5001] | s9→s12→s13
+13:33:04  [Class] h9→h13 [tcp 33026→5001] → service h9→h13 [tcp :5001] = bulk
+13:33:06  [Deploy] step 600 | active flows: 1 | congested edges: 0
+13:33:06  [Knowledge] Saved 1000 episodes ✅
+13:33:15  [Plan] h9→h12 [tcp 40710→5010] | s9→s12
+13:33:17  [Plan] h9→h12 [tcp 40710→5010] | s9→s12
+13:33:19  [Plan] h9→h12 [tcp 40710→5010] | s9→s12
+13:33:21  [Class] h9→h12 [tcp 40710→5010] → service h9→h12 [tcp :5010] = unknown
+13:33:21  [Plan] h9→h12 [tcp 37780→5010] | s9→s12
+13:33:23  [Plan] h9→h12 [tcp 37780→5010] | s9→s12
+13:33:31  [Plan] h9→h12 [tcp 55994→5010] | s9→s12
+13:33:31    [Reroute 🔮] (proactive) h9→h13 [tcp 33026→5001] | s9→s12→s13 → s9→s10→s13
+13:33:33    [Quiet 🔕] s9→s12: already handled (flow moved off at step 612), steady at 0.74 — not repeating the warning
+13:33:33  [Plan] h9→h13 [tcp 33026→5001] | s9→s10→s13
+13:33:33  [Plan] h9→h12 [tcp 55994→5010] | s9→s12
+13:33:48  [Deploy] step 620 | active flows: 4 | congested edges: 0
+13:33:50  [Rhythm] h9→h13 [tcp :5001] (bulk): irregular (mean 2.6Mbps, variation 0.54)
+13:34:00  [Plan] h11→h13 [tcp 45986→5001] | s11→s10→s13
+13:34:02  [Plan] h11→h13 [tcp 45986→5001] | s11→s10→s13
+13:34:04  [Plan] h11→h13 [tcp 45986→5001] | s11→s10→s13
+13:34:06  [Class] h11→h13 [tcp 45986→5001] → service h11→h13 [tcp :5001] = bulk
+13:34:06  [Rhythm] h9→h12 [tcp :5010] (unknown): irregular (mean 1.3Mbps, variation 1.17)
+13:34:10  [Plan] h11→h10 [tcp 52840→5010] | s11→s10
+13:34:12  [Plan] h11→h10 [tcp 52840→5010] | s11→s10
+13:34:14  [Plan] h11→h10 [tcp 52840→5010] | s11→s10
+13:34:16  [Class] h11→h10 [tcp 52840→5010] → service h11→h10 [tcp :5010] = unknown
+13:34:20  [Plan] h11→h10 [tcp 48120→5010] | s11→s10
+13:34:22  [Plan] h11→h10 [tcp 48120→5010] | s11→s10
+13:34:24  [Plan] h11→h10 [tcp 33970→5010] | s11→s10
+13:34:29  [Deploy] step 640 | active flows: 4 | congested edges: 1
+13:34:31    [Reroute 🔮] (proactive) h11→h13 [tcp 45986→5001] | s11→s10→s13 → s11→s12→s13
+13:34:33    [Quiet 🔕] s11→s10: already handled (flow moved off at step 641), steady at 0.69 — not repeating the warning
+13:34:33  [Plan] h11→h13 [tcp 45986→5001] | s11→s12→s13
+13:34:49  [Rhythm] h11→h13 [tcp :5001] (bulk): irregular (mean 2.9Mbps, variation 0.40)
+13:34:49  [Knowledge] Saved 1000 episodes ✅
+13:34:55  [Rhythm] h11→h10 [tcp :5010] (unknown): irregular (mean 2.9Mbps, variation 0.84)
+13:34:55  [Plan] h4→h13 [tcp 56770→5002] | s4→s9→s12→s13
+13:34:57  [Plan] h4→h13 [tcp 56770→5002] | s4→s9→s12→s13
+13:34:59  [Class] h4→h13 [tcp 56770→5002] → service h4→h13 [tcp :5002] = video
+13:35:06  [Plan] h9→h12 [tcp 42134→5010] | s9→s12
+13:35:08  [Plan] h9→h12 [tcp 42134→5010] | s9→s12
+13:35:10  [Deploy] step 660 | active flows: 2 | congested edges: 0
+13:35:16  [Plan] h9→h12 [tcp 36806→5010] | s9→s12
+13:35:18  [Plan] h9→h12 [tcp 36806→5010] | s9→s12
+13:35:26  [Plan] h9→h12 [tcp 36818→5010] | s9→s12
+13:35:28  [Plan] h9→h12 [tcp 36818→5010] | s9→s12
+13:35:36  [Plan] h9→h12 [tcp 50398→5010] | s9→s12
+13:35:38  [Plan] h9→h12 [tcp 50398→5010] | s9→s12
+13:35:38    [Hold ⏸] h4→h13 [tcp 56770→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:35:40  [Rhythm] h4→h13 [tcp :5002] (video): steady (mean 3.4Mbps, variation 0.03)
+13:35:51    [Hold ⏸] h4→h13 [tcp 56770→5002]: video service (service table) — warning is likely a burst, waiting instead of rerouting (1 of max 5 polls)
+13:35:51  [Deploy] step 680 | active flows: 3 | congested edges: 1
+13:36:09  [Rhythm] h4→h13 [tcp :5002] (video): irregular (mean 2.9Mbps, variation 0.39)
+13:36:11  [Plan] h9→h13 [tcp 55032→5002] | s9→s12→s13
+13:36:13  [Plan] h9→h13 [tcp 55032→5002] | s9→s12→s13
+13:36:15  [Class] h9→h13 [tcp 55032→5002] → service h9→h13 [tcp :5002] = video
+13:36:26  [Plan] h9→h12 [tcp 44234→5010] | s9→s12
+13:36:28  [Plan] h9→h12 [tcp 44234→5010] | s9→s12
+13:36:30  [Plan] h9→h12 [tcp 33632→5010] | s9→s12
+13:36:32  [Plan] h9→h12 [tcp 33632→5010] | s9→s12
+13:36:32  [Deploy] step 700 | active flows: 3 | congested edges: 0
+13:36:32  [Knowledge] Saved 1000 episodes ✅
+13:36:34  [Plan] h9→h12 [tcp 33632→5010] | s9→s12
+13:36:40  [Plan] h9→h12 [tcp 45524→5010] | s9→s12
+13:36:42  [Plan] h9→h12 [tcp 45524→5010] | s9→s12
+13:36:44  [Plan] h9→h12 [tcp 45524→5010] | s9→s12
+13:36:50  [Plan] h9→h12 [tcp 43982→5010] | s9→s12
+13:36:52  [Plan] h9→h12 [tcp 43982→5010] | s9→s12
+13:36:58  [Rhythm] h9→h13 [tcp :5002] (video): steady (mean 3.3Mbps, variation 0.03)
+13:37:13  [Deploy] step 720 | active flows: 3 | congested edges: 0
+13:37:19  [Rhythm] h9→h13 [tcp :5002] (video): irregular (mean 3.0Mbps, variation 0.30)
+13:37:25  [Plan] h11→h9 [udp 57922→5001] | s11→s12→s9
+13:37:27  [Plan] h11→h9 [udp 57922→5001] | s11→s12→s9
+13:37:29  [Plan] h11→h9 [udp 57922→5001] | s11→s12→s9
+13:37:31  [Class] h11→h9 [udp 57922→5001] → service h11→h9 [udp :5001] = unknown
+13:37:39  [Plan] h11→h12 [udp 58835→5011] | s11→s12
+13:37:40    [Reroute ⚠️] (reactive) h11→h9 [udp 57922→5001] | s11→s12→s9 → s11→s10→s9
+13:37:42  [Plan] h11→h12 [udp 58835→5011] | s11→s12
+13:37:44  [Plan] h11→h12 [udp 58835→5011] | s11→s12
+13:37:46  [Class] h11→h12 [udp 58835→5011] → service h11→h12 [udp :5011] = unknown
+13:37:46    [Quiet 🔕] s11→s12: already handled (flow moved off at step 733), steady at 0.58 — not repeating the warning
+13:37:54  [Deploy] step 740 | active flows: 2 | congested edges: 0
+13:38:06  [Plan] h4→h11 [udp 38083→5001] | s4→s9→s12→s11
+13:38:08  [Plan] h4→h11 [udp 38083→5001] | s4→s9→s12→s11
+13:38:10  [Class] h4→h11 [udp 38083→5001] → service h4→h11 [udp :5001] = unknown
+13:38:10  [Rhythm] h11→h9 [udp :5001] (unknown): irregular (mean 1.6Mbps, variation 1.24)
+13:38:14  [Plan] h9→h12 [udp 46991→5011] | s9→s12
+13:38:14  [Knowledge] Saved 1000 episodes ✅
+13:38:16  [Plan] h9→h12 [udp 46991→5011] | s9→s12
+13:38:19  [Plan] h9→h12 [udp 46991→5011] | s9→s12
+13:38:21  [Class] h9→h12 [udp 46991→5011] → service h9→h12 [udp :5011] = unknown
+13:38:21    [Reroute ⚠️] (reactive) h4→h11 [udp 38083→5001] | s4→s9→s12→s11 → s4→s9→s10→s11
+13:38:23  [Plan] h4→h11 [udp 38083→5001] | s4→s9→s10→s11
+13:38:25    [Quiet 🔕] s9→s12: already handled (flow moved off at step 753), steady at 0.80 — not repeating the warning
+13:38:35  [Rhythm] h11→h12 [udp :5011] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:38:35  [Deploy] step 760 | active flows: 2 | congested edges: 0
+13:38:45  [Plan] h9→h14 [udp 45269→5001] | s9→s10→s11→s14
+13:38:47  [Plan] h9→h14 [udp 45269→5001] | s9→s10→s11→s14
+13:38:49  [Class] h9→h14 [udp 45269→5001] → service h9→h14 [udp :5001] = unknown
+13:38:56  [Plan] h10→h11 [udp 56730→5011] | s10→s11
+13:38:58  [Rhythm] h4→h11 [udp :5001] (unknown): irregular (mean 1.4Mbps, variation 1.08)
+13:38:58  [Plan] h10→h11 [udp 56730→5011] | s10→s11
+13:39:00  [Class] h10→h11 [udp 56730→5011] → service h10→h11 [udp :5011] = unknown
+13:39:10  [Rhythm] h9→h12 [udp :5011] (unknown): irregular (mean 1.0Mbps, variation 1.89)
+13:39:10    [Reroute 🩹] (degraded) h9→h14 [udp 45269→5001] | s9→s10→s11→s14 → s9→s12→s11→s14
+13:39:12  [Plan] h9→h14 [udp 45269→5001] | s9→s12→s11→s14
+13:39:14  [Plan] h9→h14 [udp 45269→5001] | s9→s12→s11→s14
+13:39:16    [Quiet 🔕] s10→s11: already handled (flow moved off at step 777), steady at 0.62 — not repeating the warning
+13:39:16  [Deploy] step 780 | active flows: 2 | congested edges: 0
+13:39:31  [Plan] h10→h11 [udp 56730→5011] | s10→s11
+13:39:33  [Plan] h10→h11 [udp 56730→5011] | s10→s11
+13:39:35  [Rhythm] h9→h14 [udp :5001] (unknown): irregular (mean 2.1Mbps, variation 0.75)
+13:39:35  [Plan] h10→h12 [udp 51731→5001] | s10→s13→s12
+13:39:37  [Class] h10→h12 [udp 51731→5001] → service h10→h12 [udp :5001] = unknown
+13:39:45  [Plan] h10→h13 [udp 40444→5011] | s10→s13
+13:39:47  [Plan] h10→h13 [udp 40444→5011] | s10→s13
+13:39:49  [Plan] h10→h13 [udp 40444→5011] | s10→s13
+13:39:51  [Class] h10→h13 [udp 40444→5011] → service h10→h13 [udp :5011] = unknown
+13:39:51  [Rhythm] h10→h11 [udp :5011] (unknown): irregular (mean 3.8Mbps, variation 1.29)
+13:39:55    [Reroute ⚠️] (reactive) h10→h12 [udp 51731→5001] | s10→s13→s12 → s10→s9→s12
+13:39:57  [Plan] h10→h12 [udp 51731→5001] | s10→s9→s12
+13:39:57  [Deploy] step 800 | active flows: 2 | congested edges: 1
+13:39:57  [Knowledge] Saved 1000 episodes ✅
+13:40:02    [Quiet 🔕] s10→s13: already handled (flow moved off at step 799), steady at 0.74 — not repeating the warning
+13:40:20  [Rhythm] h10→h12 [udp :5001] (unknown): irregular (mean 1.7Mbps, variation 0.91)
+13:40:20  [Plan] h12→h10 [udp 58109→5001] | s12→s13→s10
+13:40:22  [Plan] h12→h10 [udp 58109→5001] | s12→s11→s10
+13:40:24  [Plan] h12→h10 [udp 58109→5001] | s12→s13→s10
+13:40:26  [Class] h12→h10 [udp 58109→5001] → service h12→h10 [udp :5001] = unknown
+13:40:30  [Plan] h12→h11 [udp 42769→5011] | s12→s11
+13:40:32  [Plan] h12→h11 [udp 42769→5011] | s12→s11
+13:40:34  [Class] h12→h11 [udp 42769→5011] → service h12→h11 [udp :5011] = unknown
+13:40:38  [Rhythm] h10→h13 [udp :5011] (unknown): irregular (mean 4.0Mbps, variation 1.54)
+13:40:39  [Deploy] step 820 | active flows: 2 | congested edges: 0
+13:41:09  [Rhythm] h12→h10 [udp :5001] (unknown): irregular (mean 2.4Mbps, variation 0.58)
+13:41:11  [Plan] h1→h7 [udp 50161→5001] | s1→s2→s8→s7
+13:41:13  [Plan] h1→h7 [udp 50161→5001] | s1→s2→s8→s7
+13:41:15  [Class] h1→h7 [udp 50161→5001] → service h1→h7 [udp :5001] = unknown
+13:41:19  [Deploy] step 840 | active flows: 1 | congested edges: 0
+13:41:21  [Rhythm] h12→h11 [udp :5011] (unknown): irregular (mean 2.9Mbps, variation 1.00)
+13:41:26  [Plan] h1→h2 [udp 48520→5011] | s1→s3→s2
+13:41:28  [Plan] h1→h2 [udp 48520→5011] | s1→s3→s2
+13:41:30  [Class] h1→h2 [udp 48520→5011] → service h1→h2 [udp :5011] = unknown
+13:41:36    [Reroute ⚠️] (reactive) h1→h2 [udp 48520→5011] | s1→s3→s2 → s1→s2
+13:41:38  [Plan] h1→h2 [udp 48520→5011] | s1→s2
+13:41:40  [Knowledge] Saved 1000 episodes ✅
+13:41:44    [Reroute 🔮] (proactive) h1→h7 [udp 50161→5001] | s1→s2→s8→s7 → s1→s4→s5→s7
+13:41:46    [Quiet 🔕] s1→s2: already handled (flow moved off at step 852), steady at 0.84 — not repeating the warning
+13:41:54  [Rhythm] h1→h7 [udp :5001] (unknown): steady (mean 3.1Mbps, variation 0.10)
+13:42:01  [Rhythm] h1→h7 [udp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.51)
+13:42:01  [Deploy] step 860 | active flows: 2 | congested edges: 0
+13:42:05  [Plan] h5→h10 [udp 56402→5001] | s5→s4→s9→s10
+13:42:07  [Class] h5→h10 [udp 56402→5001] → service h5→h10 [udp :5001] = unknown
+13:42:15  [Plan] h5→h4 [udp 49028→5011] | s5→s4
+13:42:17  [Rhythm] h1→h2 [udp :5011] (unknown): irregular (mean 2.4Mbps, variation 1.03)
+13:42:17  [Plan] h5→h4 [udp 49028→5011] | s5→s4
+13:42:19  [Plan] h5→h4 [udp 49028→5011] | s5→s4
+13:42:21  [Class] h5→h4 [udp 49028→5011] → service h5→h4 [udp :5011] = unknown
+13:42:21    [Reroute 🩹] (degraded) h5→h10 [udp 56402→5001] | s5→s4→s9→s10 → s5→s6→s13→s10
+13:42:23  [Plan] h5→h10 [udp 56402→5001] | s5→s6→s13→s10
+13:42:25    [Quiet 🔕] s5→s4: already handled (flow moved off at step 870), steady at 0.64 — not repeating the warning
+13:42:42  [Deploy] step 880 | active flows: 2 | congested edges: 0
+13:42:46  [Plan] h5→h11 [udp 49620→5001] | s5→s7→s8→s11
+13:42:48  [Plan] h5→h11 [udp 49620→5001] | s5→s7→s8→s11
+13:42:50  [Class] h5→h11 [udp 49620→5001] → service h5→h11 [udp :5001] = unknown
+13:42:52  [Rhythm] h5→h10 [udp :5001] (unknown): irregular (mean 1.4Mbps, variation 1.10)
+13:42:56  [Plan] h5→h7 [udp 50173→5011] | s5→s7
+13:42:56    [Reroute 🔮] (proactive) h5→h11 [udp 49620→5001] | s5→s7→s8→s11 → s5→s6→s14→s11
+13:42:58    [Quiet 🔕] s5→s7: already handled (flow moved off at step 887), steady at 0.80 — not repeating the warning
+13:42:58  [Plan] h5→h11 [udp 49620→5001] | s5→s6→s14→s11
+13:42:58  [Plan] h5→h7 [udp 50173→5011] | s5→s7
+13:43:00  [Class] h5→h7 [udp 50173→5011] → service h5→h7 [udp :5011] = unknown
+13:43:11  [Rhythm] h5→h4 [udp :5011] (unknown): irregular (mean 0.9Mbps, variation 2.09)
+13:43:21  [Plan] h14→h9 [udp 43669→5001] | s14→s11→s12→s9
+13:43:23  [Plan] h14→h9 [udp 43669→5001] | s14→s11→s12→s9
+13:43:23  [Deploy] step 900 | active flows: 1 | congested edges: 0
+13:43:23  [Knowledge] Saved 1000 episodes ✅
+13:43:25  [Class] h14→h9 [udp 43669→5001] → service h14→h9 [udp :5001] = unknown
+13:43:31  [Plan] h11→h12 [udp 34425→5011] | s11→s12
+13:43:33  [Plan] h11→h12 [udp 34425→5011] | s11→s12
+13:43:35  [Class] h11→h12 [udp 34425→5011] → service h11→h12 [udp :5011] = unknown
+13:43:35    [Reroute 🩹] (degraded) h14→h9 [udp 43669→5001] | s14→s11→s12→s9 → s14→s11→s10→s9
+13:43:37  [Plan] h14→h9 [udp 43669→5001] | s14→s11→s10→s9
+13:43:39  [Rhythm] h5→h11 [udp :5001] (unknown): irregular (mean 0.8Mbps, variation 1.38)
+13:43:39    [Quiet 🔕] s11→s12: already handled (flow moved off at step 906), steady at 0.62 — not repeating the warning
+13:43:52  [Rhythm] h5→h7 [udp :5011] (unknown): irregular (mean 0.3Mbps, variation 2.65)
+13:44:00  [Plan] h9→h13 [udp 43360→5001] | s9→s12→s13
+13:44:02  [Plan] h9→h13 [udp 43360→5001] | s9→s12→s13
+13:44:04  [Plan] h9→h13 [udp 43360→5001] | s9→s12→s13
+13:44:04  [Deploy] step 920 | active flows: 1 | congested edges: 0
+13:44:06  [Class] h9→h13 [udp 43360→5001] → service h9→h13 [udp :5001] = unknown
+13:44:10  [Plan] h9→h12 [udp 53188→5011] | s9→s12
+13:44:10    [Reroute ⚠️] (reactive) h9→h13 [udp 43360→5001] | s9→s12→s13 → s9→s10→s13
+13:44:12  [Rhythm] h14→h9 [udp :5001] (unknown): irregular (mean 0.9Mbps, variation 1.61)
+13:44:12  [Plan] h9→h13 [udp 43360→5001] | s9→s10→s13
+13:44:12  [Plan] h9→h12 [udp 53188→5011] | s9→s12
+13:44:14  [Class] h9→h12 [udp 53188→5011] → service h9→h12 [udp :5011] = unknown
+13:44:25  [Rhythm] h11→h12 [udp :5011] (unknown): irregular (mean 0.8Mbps, variation 2.35)
+13:44:35  [Plan] h6→h8 [tcp 35668→5001] | s6→s3→s2→s8
+13:44:37  [Plan] h6→h8 [tcp 35668→5001] | s6→s5→s7→s8
+13:44:39  [Plan] h6→h8 [tcp 35668→5001] | s6→s5→s7→s8
+13:44:41  [Class] h6→h8 [tcp 35668→5001] → service h6→h8 [tcp :5001] = unknown
+13:44:45  [Deploy] step 940 | active flows: 1 | congested edges: 0
+13:44:51  [Plan] h3→h2 [udp 37091→5012] | s3→s1→s2
+13:44:53  [Rhythm] h9→h13 [udp :5001] (unknown): irregular (mean 0.6Mbps, variation 1.96)
+13:44:53  [Plan] h3→h2 [udp 37091→5012] | s3→s1→s2
+13:44:55  [Class] h3→h2 [udp 37091→5012] → service h3→h2 [udp :5012] = unknown
+13:44:56    [Reroute 🔮] (proactive) h3→h2 [udp 37091→5012] | s3→s1→s2 → s3→s2
+13:44:58  [Plan] h3→h2 [udp 37091→5012] | s3→s2
+13:45:06  [Rhythm] h9→h12 [udp :5011] (unknown): irregular (mean 0.3Mbps, variation 2.65)
+13:45:06  [Knowledge] Saved 1000 episodes ✅
+13:45:20  [Rhythm] h6→h8 [tcp :5001] (unknown): steady (mean 3.4Mbps, variation 0.04)
+13:45:26  [Plan] h5→h7 [udp 59835→5012] | s5→s7
+13:45:26    [Reroute ⚠️] (reactive) h6→h8 [tcp 35668→5001] | s6→s5→s7→s8 → s6→s14→s11→s8
+13:45:26  [Deploy] step 960 | active flows: 2 | congested edges: 1
+13:45:28  [Plan] h6→h8 [tcp 35668→5001] | s6→s14→s11→s8
+13:45:28  [Plan] h5→h7 [udp 59835→5012] | s5→s7
+13:45:30  [Class] h5→h7 [udp 59835→5012] → service h5→h7 [udp :5012] = unknown
+13:45:32  [Parser] ⚠️  Link DOWN: s5→s7
+13:45:32    [Reroute 💔] (fault) h5→h7 [udp 59835→5012] | s5→s7 → s5→s4→s1→s2→s8→s7
+13:45:37  [Parser] ✅ Link UP: s5→s7
+13:45:37    [Quiet 🔕] s5→s7: already handled (flow moved off at step 960), steady at 0.76 — not repeating the warning
+13:45:49  [Rhythm] h6→h8 [tcp :5001] (unknown): irregular (mean 2.7Mbps, variation 0.45)
+13:45:53  [Rhythm] h3→h2 [udp :5012] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:45:55  [Plan] h8→h6 [tcp 36764→5001] | s8→s11→s14→s6
+13:45:57  [Plan] h8→h6 [tcp 36764→5001] | s8→s2→s3→s6
+13:45:59  [Plan] h8→h6 [tcp 36764→5001] | s8→s11→s14→s6
+13:46:01  [Class] h8→h6 [tcp 36764→5001] → service h8→h6 [tcp :5001] = unknown
+13:46:07  [Deploy] step 980 | active flows: 1 | congested edges: 0
+13:46:09  [Plan] h2→h3 [udp 46691→5012] | s2→s1→s3
+13:46:11  [Class] h2→h3 [udp 46691→5012] → service h2→h3 [udp :5012] = unknown
+13:46:16    [Reroute 🩹] (degraded) h2→h3 [udp 46691→5012] | s2→s1→s3 → s2→s3
+13:46:18  [Plan] h2→h3 [udp 46691→5012] | s2→s3
+13:46:20  [Rhythm] h5→h7 [udp :5012] (unknown): irregular (mean 0.1Mbps, variation 2.65)
+13:46:20    [Quiet 🔕] s1→s3: already handled (flow moved off at step 984), steady at 0.83 — not repeating the warning
+13:46:34  [Rhythm] h8→h6 [tcp :5001] (unknown): steady (mean 3.3Mbps, variation 0.05)
+13:46:46  [Plan] h8→h11 [udp 34716→5012] | s8→s11
+13:46:46    [Reroute ⚠️] (reactive) h8→h6 [tcp 36764→5001] | s8→s11→s14→s6 → s8→s7→s5→s6
+13:46:48  [Plan] h8→h6 [tcp 36764→5001] | s8→s7→s5→s6
+13:46:48  [Plan] h8→h11 [udp 34716→5012] | s8→s11
+13:46:48  [Deploy] step 1000 | active flows: 2 | congested edges: 1
+13:46:48  [Knowledge] Saved 1000 episodes ✅
+13:46:50  [Class] h8→h11 [udp 34716→5012] → service h8→h11 [udp :5012] = unknown
+13:46:50  [Rhythm] h5→h7 [udp :5012] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:47:05  [Rhythm] h2→h3 [udp :5012] (unknown): irregular (mean 1.3Mbps, variation 2.65)
+13:47:09  [Rhythm] h8→h6 [tcp :5001] (unknown): irregular (mean 2.7Mbps, variation 0.44)
+13:47:15  [Plan] h4→h13 [tcp 38768→5001] | s4→s9→s12→s13
+13:47:17  [Plan] h4→h13 [tcp 38768→5001] | s4→s9→s12→s13
+13:47:19  [Plan] h4→h13 [tcp 38768→5001] | s4→s9→s12→s13
+13:47:21  [Class] h4→h13 [tcp 38768→5001] → service h4→h13 [tcp :5001] = bulk
+13:47:29  [Plan] h9→h12 [udp 43581→5012] | s9→s12
+13:47:29    [Reroute 🩹] (degraded) h4→h13 [tcp 38768→5001] | s4→s9→s12→s13 → s4→s9→s10→s13
+13:47:29  [Deploy] step 1020 | active flows: 2 | congested edges: 1
+13:47:32  [Plan] h9→h12 [udp 43581→5012] | s9→s12
+13:47:34  [Plan] h9→h12 [udp 43581→5012] | s9→s12
+13:47:36  [Class] h9→h12 [udp 43581→5012] → service h9→h12 [udp :5012] = unknown
+13:47:38  [Parser] ⚠️  Link DOWN: s9→s12
+13:47:38    [Reroute 💔] (fault) h9→h12 [udp 43581→5012] | s9→s12 → s9→s10→s11→s12
+13:47:40  [Parser] ✅ Link UP: s9→s12
+13:47:40  [Rhythm] h8→h11 [udp :5012] (unknown): irregular (mean 2.2Mbps, variation 2.64)
+13:48:00  [Rhythm] h4→h13 [tcp :5001] (bulk): irregular (mean 2.3Mbps, variation 0.80)
+13:48:00  [Plan] h13→h4 [tcp 45054→5001] | s13→s6→s5→s4
+13:48:02  [Plan] h13→h4 [tcp 45054→5001] | s13→s6→s5→s4
+13:48:04  [Class] h13→h4 [tcp 45054→5001] → service h13→h4 [tcp :5001] = unknown
+13:48:11  [Deploy] step 1040 | active flows: 1 | congested edges: 0
+13:48:17  [Plan] h5→h4 [udp 50598→5012] | s5→s4
+13:48:17    [Reroute ⚠️] (reactive) h13→h4 [tcp 45054→5001] | s13→s6→s5→s4 → s13→s12→s9→s4
+13:48:19  [Plan] h5→h4 [udp 50598→5012] | s5→s4
+13:48:19  [Plan] h13→h4 [tcp 45054→5001] | s13→s12→s9→s4
+13:48:21  [Class] h5→h4 [udp 50598→5012] → service h5→h4 [udp :5012] = unknown
+13:48:25  [Rhythm] h9→h12 [udp :5012] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:48:31  [Knowledge] Saved 1000 episodes ✅
+13:48:50  [Rhythm] h13→h4 [tcp :5001] (unknown): steady (mean 3.0Mbps, variation 0.18)
+13:48:50  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:48:50    [Reroute 🩹] (degraded) h13→h4 [tcp 45054→5001] | s13→s12→s9→s4 → s13→s10→s9→s4
+13:48:52  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:48:52  [Deploy] step 1060 | active flows: 2 | congested edges: 1
+13:48:54  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:48:56  [Class] h12→h9 [udp 36952→5012] → service h12→h9 [udp :5012] = unknown
+13:49:00  [Parser] ⚠️  Link DOWN: s12→s9
+13:49:00    [Reroute 💔] (fault) h12→h9 [udp 36952→5012] | s12→s9 → s12→s11→s10→s9
+13:49:02  [Parser] ✅ Link UP: s12→s9
+13:49:02  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:49:04  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:49:10  [Rhythm] h13→h4 [tcp :5001] (unknown): irregular (mean 2.8Mbps, variation 0.44)
+13:49:10  [Rhythm] h5→h4 [udp :5012] (unknown): irregular (mean 1.4Mbps, variation 2.60)
+13:49:16  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:49:18  [Plan] h12→h9 [udp 36952→5012] | s12→s9
+13:49:21  [Plan] h11→h13 [tcp 50416→5001] | s11→s10→s13
+13:49:23  [Plan] h11→h13 [tcp 50416→5001] | s11→s10→s13
+13:49:25  [Class] h11→h13 [tcp 50416→5001] → service h11→h13 [tcp :5001] = bulk
+13:49:33  [Deploy] step 1080 | active flows: 1 | congested edges: 0
+13:49:35  [Plan] h11→h10 [udp 45544→5012] | s11→s10
+13:49:35    [Reroute 🩹] (degraded) h11→h13 [tcp 50416→5001] | s11→s10→s13 → s11→s12→s13
+13:49:37  [Plan] h11→h10 [udp 45544→5012] | s11→s10
+13:49:37  [Plan] h11→h13 [tcp 50416→5001] | s11→s12→s13
+13:49:39  [Plan] h11→h10 [udp 45544→5012] | s11→s10
+13:49:39  [Plan] h11→h13 [tcp 50416→5001] | s11→s12→s13
+13:49:41  [Class] h11→h10 [udp 45544→5012] → service h11→h10 [udp :5012] = unknown
+13:49:53  [Rhythm] h12→h9 [udp :5012] (unknown): irregular (mean 1.3Mbps, variation 2.65)
+13:50:06  [Plan] h11→h9 [tcp 40072→5001] | s11→s12→s9
+13:50:08  [Plan] h11→h9 [tcp 40072→5001] | s11→s12→s9
+13:50:10  [Class] h11→h9 [tcp 40072→5001] → service h11→h9 [tcp :5001] = unknown
+13:50:14  [Deploy] step 1100 | active flows: 1 | congested edges: 0
+13:50:14  [Knowledge] Saved 1000 episodes ✅
+13:50:16  [Rhythm] h11→h13 [tcp :5001] (bulk): irregular (mean 1.2Mbps, variation 1.20)
+13:50:20  [Plan] h11→h12 [udp 50514→5012] | s11→s12
+13:50:20    [Reroute 🩹] (degraded) h11→h9 [tcp 40072→5001] | s11→s12→s9 → s11→s10→s9
+13:50:22  [Plan] h11→h12 [udp 50514→5012] | s11→s12
+13:50:22  [Plan] h11→h9 [tcp 40072→5001] | s11→s10→s9
+13:50:24  [Plan] h11→h12 [udp 50514→5012] | s11→s12
+13:50:24  [Plan] h11→h9 [tcp 40072→5001] | s11→s10→s9
+13:50:26  [Parser] ⚠️  Link DOWN: s11→s12
+13:50:26  [Class] h11→h12 [udp 50514→5012] → service h11→h12 [udp :5012] = unknown
+13:50:26    [Reroute 💔] (fault) h11→h12 [udp 50514→5012] | s11→s12 → s11→s10→s13→s12
+13:50:28  [Plan] h11→h12 [udp 50514→5012] | s11→s10→s13→s12
+13:50:30  [Parser] ✅ Link UP: s11→s12
+13:50:30  [Rhythm] h11→h10 [udp :5012] (unknown): irregular (mean 2.1Mbps, variation 2.65)
+13:50:30    [Quiet 🔕] s11→s12: already handled (flow moved off at step 1103), steady at 0.62 — not repeating the warning
+13:50:51  [Rhythm] h11→h9 [tcp :5001] (unknown): irregular (mean 1.2Mbps, variation 1.08)
+13:50:51  [Plan] h10→h12 [tcp 34970→5001] | s10→s13→s12
+13:50:53  [Plan] h10→h12 [tcp 34970→5001] | s10→s13→s12
+13:50:55  [Class] h10→h12 [tcp 34970→5001] → service h10→h12 [tcp :5001] = unknown
+13:50:55  [Deploy] step 1120 | active flows: 1 | congested edges: 0
+13:51:05  [Plan] h10→h13 [udp 40980→5012] | s10→s13
+13:51:05    [Reroute ⚠️] (reactive) h10→h12 [tcp 34970→5001] | s10→s13→s12 → s10→s9→s12
+13:51:07  [Plan] h10→h13 [udp 40980→5012] | s10→s13
+13:51:07  [Plan] h10→h12 [tcp 34970→5001] | s10→s9→s12
+13:51:09  [Plan] h10→h13 [udp 40980→5012] | s10→s13
+13:51:09  [Plan] h10→h12 [tcp 34970→5001] | s10→s9→s12
+13:51:11  [Class] h10→h13 [udp 40980→5012] → service h10→h13 [udp :5012] = unknown
+13:51:15  [Rhythm] h11→h12 [udp :5012] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:51:36  [Rhythm] h10→h12 [tcp :5001] (unknown): steady (mean 3.2Mbps, variation 0.14)
+13:51:36  [Deploy] step 1140 | active flows: 1 | congested edges: 0
+13:51:40  [Plan] h9→h12 [udp 45287→5012] | s9→s12
+13:51:40    [Reroute ⚠️] (reactive) h10→h12 [tcp 34970→5001] | s10→s9→s12 → s10→s11→s12
+13:51:42  [Plan] h10→h12 [tcp 34970→5001] | s10→s11→s12
+13:51:42  [Plan] h9→h12 [udp 45287→5012] | s9→s12
+13:51:44  [Plan] h10→h12 [tcp 34970→5001] | s10→s11→s12
+13:51:44  [Plan] h9→h12 [udp 45287→5012] | s9→s12
+13:51:46  [Class] h9→h12 [udp 45287→5012] → service h9→h12 [udp :5012] = unknown
+13:51:52  [Rhythm] h10→h13 [udp :5012] (unknown): irregular (mean 5.8Mbps, variation 1.73)
+13:51:56  [Knowledge] Saved 1000 episodes ✅
+13:52:00  [Rhythm] h10→h12 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.48)
+13:52:11  [Plan] h12→h10 [tcp 51086→5001] | s12→s11→s10
+13:52:13  [Plan] h12→h10 [tcp 51086→5001] | s12→s11→s10
+13:52:15  [Class] h12→h10 [tcp 51086→5001] → service h12→h10 [tcp :5001] = unknown
+13:52:17  [Deploy] step 1160 | active flows: 1 | congested edges: 0
+13:52:25  [Plan] h12→h11 [udp 54799→5012] | s12→s11
+13:52:25    [Reroute ⚠️] (reactive) h12→h10 [tcp 51086→5001] | s12→s11→s10 → s12→s9→s10
+13:52:27  [Plan] h12→h11 [udp 54799→5012] | s12→s11
+13:52:27  [Plan] h12→h10 [tcp 51086→5001] | s12→s9→s10
+13:52:29  [Plan] h12→h11 [udp 54799→5012] | s12→s11
+13:52:29  [Plan] h12→h10 [tcp 51086→5001] | s12→s13→s10
+13:52:31  [Class] h12→h11 [udp 54799→5012] → service h12→h11 [udp :5012] = unknown
+13:52:33  [Parser] ⚠️  Link DOWN: s12→s11
+13:52:33  [Rhythm] h9→h12 [udp :5012] (unknown): irregular (mean 1.4Mbps, variation 2.60)
+13:52:33    [Reroute 💔] (fault) h12→h11 [udp 54799→5012] | s12→s11 → s12→s13→s10→s11
+13:52:37  [Parser] ✅ Link UP: s12→s11
+13:52:52  [Plan] h12→h11 [udp 54799→5012] | s12→s11
+13:52:54  [Plan] h12→h11 [udp 54799→5012] | s12→s11
+13:52:56  [Rhythm] h12→h10 [tcp :5001] (unknown): steady (mean 3.1Mbps, variation 0.17)
+13:52:58  [Deploy] step 1180 | active flows: 2 | congested edges: 0
+13:53:00  [Plan] h12→h13 [udp 33150→5012] | s12→s13
+13:53:00    [Reroute ⚠️] (reactive) h12→h10 [tcp 51086→5001] | s12→s13→s10 → s12→s9→s10
+13:53:02  [Plan] h12→h13 [udp 33150→5012] | s12→s13
+13:53:02  [Plan] h12→h10 [tcp 51086→5001] | s12→s9→s10
+13:53:04  [Plan] h12→h13 [udp 33150→5012] | s12→s13
+13:53:04  [Plan] h12→h10 [tcp 51086→5001] | s12→s9→s10
+13:53:06  [Class] h12→h13 [udp 33150→5012] → service h12→h13 [udp :5012] = unknown
+13:53:16  [Rhythm] h12→h11 [udp :5012] (unknown): steady (mean 0.0Mbps, variation 0.00)
+13:53:20  [Rhythm] h12→h10 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.46)
+13:53:31  [Plan] h4→h2 [tcp 56862→5001] | s4→s1→s2
+13:53:33  [Plan] h4→h2 [tcp 56862→5001] | s4→s1→s2
+13:53:35  [Class] h4→h2 [tcp 56862→5001] → service h4→h2 [tcp :5001] = unknown
+13:53:37  [Parser] ⚠️  Link DOWN: s1→s4
+13:53:37  [Parser] ⚠️  Link DOWN: s4→s1
+13:53:37    [Reroute 💔] (fault) h4→h2 [tcp 56862→5001] | s4→s1→s2 → s4→s5→s6→s3→s2
+13:53:39  [Plan] h4→h2 [tcp 56862→5001] | s4→s5→s6→s3→s2
+13:53:39  [Deploy] step 1200 | active flows: 1 | congested edges: 2
+13:53:39  [Knowledge] Saved 1000 episodes ✅
+13:53:55  [Parser] ✅ Link UP: s1→s4
+13:53:55  [Parser] ✅ Link UP: s4→s1
+13:53:55  [Rhythm] h12→h13 [udp :5012] (unknown): irregular (mean 2.7Mbps, variation 2.65)
+13:54:16  [Rhythm] h4→h2 [tcp :5001] (unknown): irregular (mean 3.0Mbps, variation 0.73)
+13:54:20  [Plan] h2→h11 [tcp 53250→5001] | s2→s8→s11
+13:54:20  [Deploy] step 1220 | active flows: 1 | congested edges: 0
+13:54:22  [Plan] h2→h11 [tcp 53250→5001] | s2→s8→s11
+13:54:24  [Plan] h2→h11 [tcp 53250→5001] | s2→s8→s11
+13:54:26  [Class] h2→h11 [tcp 53250→5001] → service h2→h11 [tcp :5001] = unknown
+13:54:30  [Parser] ⚠️  Link DOWN: s8→s2
+13:54:30  [Parser] ⚠️  Link DOWN: s2→s8
+13:54:31    [Reroute 💔] (fault) h2→h11 [tcp 53250→5001] | s2→s8→s11 → s2→s3→s6→s14→s11
+13:54:33  [Plan] h2→h11 [tcp 53250→5001] | s2→s3→s6→s14→s11
+13:54:47  [Parser] ✅ Link UP: s8→s2
+13:54:47  [Parser] ✅ Link UP: s2→s8
+13:55:01  [Deploy] step 1240 | active flows: 1 | congested edges: 0
+13:55:15  [Rhythm] h2→h11 [tcp :5001] (unknown): irregular (mean 3.3Mbps, variation 0.69)
+13:55:15  [Plan] h6→h13 [tcp 54856→5001] | s6→s13
+13:55:18  [Plan] h6→h13 [tcp 54856→5001] | s6→s13
+13:55:20  [Class] h6→h13 [tcp 54856→5001] → service h6→h13 [tcp :5001] = bulk
+13:55:22  [Parser] ⚠️  Link DOWN: s6→s13
+13:55:22  [Parser] ⚠️  Link DOWN: s13→s6
+13:55:22    [Reroute 💔] (fault) h6→h13 [tcp 54856→5001] | s6→s13 → s6→s14→s11→s10→s13
+13:55:22  [Knowledge] Saved 1000 episodes ✅
+13:55:24  [Plan] h6→h13 [tcp 54856→5001] | s6→s14→s11→s10→s13
+13:55:40  [Parser] ✅ Link UP: s6→s13
+13:55:40  [Parser] ✅ Link UP: s13→s6
+13:55:42  [Deploy] step 1260 | active flows: 1 | congested edges: 0
+13:56:05  [Rhythm] h6→h13 [tcp :5001] (bulk): irregular (mean 2.5Mbps, variation 0.86)
+13:56:11  [Plan] h9→h12 [tcp 43090→5001] | s9→s12
+13:56:13  [Plan] h9→h12 [tcp 43090→5001] | s9→s12
+13:56:15  [Class] h9→h12 [tcp 43090→5001] → service h9→h12 [tcp :5001] = unknown
+13:56:17  [Parser] ⚠️  Link DOWN: s12→s9
+13:56:17  [Parser] ⚠️  Link DOWN: s9→s12
+13:56:17    [Reroute 💔] (fault) h9→h12 [tcp 43090→5001] | s9→s12 → s9→s10→s13→s12
+13:56:19  [Plan] h9→h12 [tcp 43090→5001] | s9→s10→s13→s12
+13:56:23  [Deploy] step 1280 | active flows: 1 | congested edges: 2
+13:56:35  [Parser] ✅ Link UP: s12→s9
+13:56:35  [Parser] ✅ Link UP: s9→s12
+13:56:54  [Rhythm] h9→h12 [tcp :5001] (unknown): irregular (mean 2.9Mbps, variation 0.32)
+13:57:00  [Plan] h1→h5 [tcp 51216→5001] | s1→s3→s6→s5
+13:57:02  [Plan] h1→h5 [tcp 51216→5001] | s1→s3→s6→s5
+13:57:04  [Plan] h1→h5 [tcp 51216→5001] | s1→s3→s6→s5
+13:57:04  [Deploy] step 1300 | active flows: 2 | congested edges: 0
+13:57:04  [Knowledge] Saved 1000 episodes ✅
+13:57:06  [Class] h1→h5 [tcp 51216→5001] → service h1→h5 [tcp :5001] = unknown
+13:57:10  [Parser] ⚠️  Link DOWN: s1→s3
+13:57:10  [Parser] ⚠️  Link DOWN: s3→s1
+13:57:10    [Reroute 💔] (fault) h1→h5 [tcp 51216→5001] | s1→s3→s6→s5 → s1→s4→s5
+13:57:12  [Plan] h1→h5 [tcp 51216→5001] | s1→s4→s5
+13:57:15  [Plan] h1→h5 [tcp 51216→5001] | s1→s4→s5
+13:57:29  [Parser] ✅ Link UP: s1→s3
+13:57:29  [Parser] ✅ Link UP: s3→s1
+13:57:45  [Deploy] step 1320 | active flows: 1 | congested edges: 0
+13:57:55  [Rhythm] h1→h5 [tcp :5001] (unknown): irregular (mean 2.3Mbps, variation 0.61)
+13:57:55  [Plan] h4→h9 [tcp 36082→5001] | s4→s9
+13:57:57  [Plan] h4→h9 [tcp 36082→5001] | s4→s9
+13:57:59  [Class] h4→h9 [tcp 36082→5001] → service h4→h9 [tcp :5001] = unknown
+13:58:03  [Parser] ⚠️  Link DOWN: s4→s9
+13:58:03  [Parser] ⚠️  Link DOWN: s9→s4
+13:58:04    [Reroute 💔] (fault) h4→h9 [tcp 36082→5001] | s4→s9 → s4→s5→s6→s13→s12→s9
+13:58:22  [Parser] ✅ Link UP: s4→s9
+13:58:22  [Parser] ✅ Link UP: s9→s4
+13:58:26  [Deploy] step 1340 | active flows: 1 | congested edges: 0
+13:58:44  [Rhythm] h4→h9 [tcp :5001] (unknown): irregular (mean 3.5Mbps, variation 0.67)
+13:58:47  [Knowledge] Saved 1000 episodes ✅
+13:58:51  [Plan] h3→h8 [tcp 55826→5001] | s3→s2→s8
+13:58:53  [Plan] h3→h8 [tcp 55826→5001] | s3→s2→s8
+13:58:55  [Class] h3→h8 [tcp 55826→5001] → service h3→h8 [tcp :5001] = unknown
+13:58:57  [Parser] ⚠️  Link DOWN: s2→s3
+13:58:57  [Parser] ⚠️  Link DOWN: s3→s2
+13:58:57    [Reroute 💔] (fault) h3→h8 [tcp 55826→5001] | s3→s2→s8 → s3→s1→s2→s8
+13:58:59  [Plan] h3→h8 [tcp 55826→5001] | s3→s1→s2→s8
+13:59:07  [Deploy] step 1360 | active flows: 1 | congested edges: 2
+13:59:15  [Parser] ✅ Link UP: s2→s3
+13:59:15  [Parser] ✅ Link UP: s3→s2
+13:59:36  [Rhythm] h3→h8 [tcp :5001] (unknown): irregular (mean 3.1Mbps, variation 0.73)
+13:59:40  [Plan] h10→h14 [tcp 35094→5001] | s10→s11→s14
+13:59:42  [Class] h10→h14 [tcp 35094→5001] → service h10→h14 [tcp :5001] = unknown
+13:59:48  [Deploy] step 1380 | active flows: 1 | congested edges: 0
+13:59:50  [Parser] ⚠️  Link DOWN: s10→s11
+13:59:50  [Parser] ⚠️  Link DOWN: s11→s10
+13:59:50    [Reroute 💔] (fault) h10→h14 [tcp 35094→5001] | s10→s11→s14 → s10→s13→s6→s14
+13:59:52  [Plan] h10→h14 [tcp 35094→5001] | s10→s13→s6→s14
+13:59:54  [Plan] h10→h14 [tcp 35094→5001] | s10→s13→s6→s14
+14:00:07  [Parser] ✅ Link UP: s10→s11
+14:00:07  [Parser] ✅ Link UP: s11→s10
+14:00:21  [Rhythm] h10→h14 [tcp :5001] (unknown): irregular (mean 3.6Mbps, variation 0.42)
+14:00:29  [Deploy] step 1400 | active flows: 1 | congested edges: 0
+14:00:29  [Knowledge] Saved 1000 episodes ✅
+14:00:35  [Plan] h5→h8 [tcp 43010→5001] | s5→s7→s8
+14:00:37  [Plan] h5→h8 [tcp 43010→5001] | s5→s7→s8
+14:00:39  [Plan] h5→h8 [tcp 43010→5001] | s5→s7→s8
+14:00:41  [Parser] ⚠️  Link DOWN: s7→s5
+14:00:41  [Parser] ⚠️  Link DOWN: s5→s7
+14:00:41  [Class] h5→h8 [tcp 43010→5001] → service h5→h8 [tcp :5001] = unknown
+14:00:41    [Reroute 💔] (fault) h5→h8 [tcp 43010→5001] | s5→s7→s8 → s5→s6→s14→s11→s8
+14:00:43  [Plan] h5→h8 [tcp 43010→5001] | s5→s6→s3→s2→s8
+14:01:00  [Parser] ✅ Link UP: s7→s5
+14:01:00  [Parser] ✅ Link UP: s5→s7
+14:01:10  [Deploy] step 1420 | active flows: 1 | congested edges: 0
+14:01:24  [Rhythm] h5→h8 [tcp :5001] (unknown): irregular (mean 2.5Mbps, variation 0.55)
+14:01:26  [Plan] h12→h10 [tcp 36592→5001] | s12→s11→s10
+14:01:29  [Plan] h12→h10 [tcp 36592→5001] | s12→s11→s10
+14:01:31  [Class] h12→h10 [tcp 36592→5001] → service h12→h10 [tcp :5001] = unknown
+14:01:35  [Parser] ⚠️  Link DOWN: s11→s12
+14:01:35  [Parser] ⚠️  Link DOWN: s12→s11
+14:01:35    [Reroute 💔] (fault) h12→h10 [tcp 36592→5001] | s12→s11→s10 → s12→s9→s10
+14:01:51  [Deploy] step 1440 | active flows: 1 | congested edges: 2
+14:01:53  [Parser] ✅ Link UP: s11→s12
+14:01:53  [Parser] ✅ Link UP: s12→s11
+14:02:11  [Knowledge] Saved 1000 episodes ✅
+14:02:14  [Rhythm] h12→h10 [tcp :5001] (unknown): irregular (mean 2.8Mbps, variation 0.72)
+14:02:20  [Plan] h1→h6 [tcp 49676→5001] | s1→s3→s6
+14:02:22  [Class] h1→h6 [tcp 49676→5001] → service h1→h6 [tcp :5001] = unknown
+14:02:28  [Parser] ⚠️  Link DOWN: s1→s3
+14:02:28  [Parser] ⚠️  Link DOWN: s3→s1
+14:02:28    [Reroute 💔] (fault) h1→h6 [tcp 49676→5001] | s1→s3→s6 → s1→s2→s3→s6
+14:02:32  [Deploy] step 1460 | active flows: 1 | congested edges: 2
+14:02:46  [Parser] ✅ Link UP: s1→s3
+14:02:46  [Parser] ✅ Link UP: s3→s1
+14:03:01  [Rhythm] h1→h6 [tcp :5001] (unknown): steady (mean 4.0Mbps, variation 0.28)
+14:03:09  [Rhythm] h1→h6 [tcp :5001] (unknown): irregular (mean 3.3Mbps, variation 0.56)
+14:03:13  [Deploy] step 1480 | active flows: 1 | congested edges: 0
+14:03:15  [Plan] h7→h11 [tcp 60136→5001] | s7→s8→s11
+14:03:17  [Plan] h7→h11 [tcp 60136→5001] | s7→s8→s11
+14:03:19  [Plan] h7→h11 [tcp 60136→5001] | s7→s8→s11
+14:03:21  [Parser] ⚠️  Link DOWN: s8→s7
+14:03:21  [Parser] ⚠️  Link DOWN: s7→s8
+14:03:21  [Class] h7→h11 [tcp 60136→5001] → service h7→h11 [tcp :5001] = unknown
+14:03:21    [Reroute 💔] (fault) h7→h11 [tcp 60136→5001] | s7→s8→s11 → s7→s5→s6→s14→s11
+14:03:23  [Plan] h7→h11 [tcp 60136→5001] | s7→s5→s6→s14→s11
+14:03:40  [Parser] ✅ Link UP: s8→s7
+14:03:40  [Parser] ✅ Link UP: s7→s8
+14:03:54  [Deploy] step 1500 | active flows: 1 | congested edges: 0
+14:03:54  [Knowledge] Saved 1000 episodes ✅
+14:04:00  [Rhythm] h7→h11 [tcp :5001] (unknown): irregular (mean 3.4Mbps, variation 0.54)
+14:04:06  [Plan] h4→h5 [tcp 43262→5001] | s4→s5
+14:04:06  [Plan] h6→h9 [tcp 37118→5001] | s6→s13→s12→s9
+14:04:06  [Plan] h1→h14 [tcp 34220→5001] | s1→s3→s6→s14
+14:04:06  [Plan] h7→h11 [tcp 44984→5001] | s7→s8→s11
+14:04:08  [Plan] h4→h5 [tcp 43262→5001] | s4→s5
+14:04:08  [Plan] h6→h9 [tcp 37118→5001] | s6→s13→s10→s9
+14:04:08  [Plan] h1→h14 [tcp 34220→5001] | s1→s3→s6→s14
+14:04:08  [Plan] h7→h11 [tcp 44984→5001] | s7→s8→s11
+14:04:11  [Class] h1→h14 [tcp 34220→5001] → service h1→h14 [tcp :5001] = unknown
+14:04:11  [Class] h4→h5 [tcp 43262→5001] → service h4→h5 [tcp :5001] = unknown
+14:04:11  [Class] h6→h9 [tcp 37118→5001] → service h6→h9 [tcp :5001] = unknown
+14:04:35  [Deploy] step 1520 | active flows: 4 | congested edges: 0
+14:04:49  [Rhythm] h1→h14 [tcp :5001] (unknown): irregular (mean 1.6Mbps, variation 0.58)
+14:04:49  [Rhythm] h6→h9 [tcp :5001] (unknown): irregular (mean 1.6Mbps, variation 0.58)
+14:04:56  [Rhythm] h4→h5 [tcp :5001] (unknown): irregular (mean 1.3Mbps, variation 0.78)
+14:05:16  [Deploy] step 1540 | active flows: 0 | congested edges: 0
+14:05:36  [Knowledge] Saved 1000 episodes ✅
+14:05:57  [Deploy] step 1560 | active flows: 0 | congested edges: 0
+14:06:37  [Deploy] step 1580 | active flows: 0 | congested edges: 0
+14:07:18  [Deploy] step 1600 | active flows: 0 | congested edges: 0
+14:07:18  [Knowledge] Saved 1000 episodes ✅
+14:07:59  [Deploy] step 1620 | active flows: 0 | congested edges: 0
+14:08:40  [Deploy] step 1640 | active flows: 0 | congested edges: 0
+14:08:46  
+14:08:46  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+14:08:46  [Knowledge] Saved 1000 episodes ✅
+14:08:46  [Deploy] Stopped ✅

@@ -1,0 +1,27 @@
+21:41:50  [Knowledge] Loaded 1000 episodes ✅
+21:41:50  [Agent] Models loaded ✅
+21:41:50  [Deploy] GNN encoder loaded from ./models/gnn.pth ✅
+21:41:50  [Deploy] Connecting to ONOS...
+21:41:50  [Parser] Fixed topology built from nsfnet definition: 42 edges ✅
+21:41:50  [Deploy] Connected ✅ Switches: 14 Edges: 42
+21:41:50  
+21:41:50  [Deploy] Verifying fallback pairs...
+21:41:50  [Deploy] Fallback pairs: [(0, 13), (1, 12), (5, 13)]
+21:41:50  [Deploy] Behaviour holds: ON (proactive bursts may be held)
+21:41:50  [Deploy] Flow identity: PORT-AWARE (5-tuple)
+21:41:50  [Deploy] Service table (server address + port → class):
+21:41:50    192.168.1.8/32     tcp:5002  → video    (patience 5)
+21:41:50    192.168.1.13/32    tcp:5002  → video    (patience 5)
+21:41:50    192.168.1.13/32    tcp:5001  → bulk     (patience 0)
+21:41:50  [Deploy] Cleared 6 stale RL rules at startup
+21:41:50  
+21:41:50  [Deploy] Controller running (inference-only). Ctrl-C to stop.
+21:41:50  
+21:41:50  [Deploy] Repeat-warning filter: ON
+21:41:50  [Deploy] Log saved to ./knowledge/logs/eval_full-214150.log
+21:41:50  [Plan] h5→h10 [tcp 49830→5001] | s5→s4→s9→s10
+21:41:52  [Plan] h5→h10 [tcp 49830→5001] | s5→s4→s9→s10
+21:41:52  
+21:41:52  [Deploy] Stopping (Ctrl-C). Saving reliability memory...
+21:41:52  [Knowledge] Saved 1000 episodes ✅
+21:41:52  [Deploy] Stopped ✅
