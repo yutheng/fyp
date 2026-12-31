@@ -147,6 +147,9 @@ details summary{cursor:pointer;color:var(--ink2);margin:12px 0 6px}
     <div class="chip" id="c-mininet"><span class="dot"></span><span>Mininet</span></div>
     <div class="chip" id="c-deploy"><span class="dot"></span><span>Controller</span></div>
     <div class="chip" id="c-run"><span>run —</span></div>
+    <form method="POST" action="/logout" id="logoutForm" style="display:none;margin:0">
+      <button type="submit" class="chip" id="logoutBtn" style="cursor:pointer;font:inherit">Log out</button>
+    </form>
   </div>
 </header>
 <nav>
@@ -299,7 +302,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct = x => (x === '' || x == null || isNaN(+x)) ? 'n/a' : Math.round(+x * 100) + '%';
 const hhmmss = t => new Date(t * 1000).toLocaleTimeString([], {hour12:false});
-async function getJSON(u){ const r = await fetch(u, {cache:'no-store'}); if(!r.ok) throw new Error(r.status); return r.json(); }
+async function getJSON(u){
+  const r = await fetch(u, {cache:'no-store'});
+  if (r.status === 401) { location.href = '/login'; throw new Error('401'); }
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
 
 // NSFNET layout (switch number -> x,y). Unknown switches go on a circle.
 const POS = {1:[70,150],2:[120,330],3:[230,445],4:[230,130],5:[380,240],6:[420,445],7:[520,300],
@@ -969,6 +977,12 @@ $('#evRun').onkeydown = e => { if (e.key === 'Enter') loadEvidence(); };
 $('#only').onkeydown = e => { if (e.key === 'Enter') loadEval(true); };
 
 // ---------------------------------------------------------------- start
+getJSON('/api/auth').then(a => {
+  if (a && a.enabled) {
+    $('#logoutForm').style.display = 'inline-block';
+    if (a.user) $('#logoutBtn').title = 'Signed in as ' + a.user;
+  }
+}).catch(() => {});
 renderFilters(); renderCounts();
 pollState(); pollConn(); pollEvents();
 setInterval(pollState, 2000);

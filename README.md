@@ -41,6 +41,13 @@ See [containers.md](containers.md) for architecture details.
    RUN_LABEL=demo1 docker compose up controller
    ```
 
+## Dashboard Security
+
+- By default, `dashboard.py` binds to `127.0.0.1:8050` (local-only, login optional).
+- To allow remote access on your network, set `DASH_HOST=0.0.0.0` **and** set a **separate** `DASH_USER` / `DASH_PASS` in `.env` (never reuse `ONOS_PASS`). The server refuses to start on a non-loopback address without auth, or if `DASH_PASS` matches `ONOS_PASS`.
+- Sessions last **2 hours** (`HttpOnly`, `SameSite=Strict`, random 256-bit tokens). All `/api/*` endpoints require authentication when login is enabled.
+- For real remote deployments, place the dashboard behind an HTTPS reverse proxy (e.g. Caddy or Nginx) and set `DASH_COOKIE_SECURE=1` so credentials and session cookies are encrypted in transit.
+
 ## Notes
 
 - `.env` is intentionally excluded from Git and Docker builds; copy `.env.example` locally.
